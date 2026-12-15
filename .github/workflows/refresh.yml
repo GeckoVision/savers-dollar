@@ -1,0 +1,38 @@
+# Rebuilds data/latest.json from CoinGecko every hour and commits it when the numbers changed.
+# The live API reads that file from this branch, so the site follows without a deploy.
+# No secret is needed: the public plan is enough for one year of history. If the repository has
+# a COINGECKO_API_KEY or COINGECKO_PRO_API_KEY secret, the build uses it.
+name: refresh data
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the dataset
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          COINGECKO_PRO_API_KEY: ${{ secrets.COINGECKO_PRO_API_KEY }}
+        run: node scripts/build.js
+      - name: Check it before it is published
+        run: node --test
+      - name: Commit when it changed
+        run: |
+          if git diff --quiet -- data/latest.json; then echo "no change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/latest.json
+          git commit -m "data: hourly refresh from CoinGecko"
+          git push

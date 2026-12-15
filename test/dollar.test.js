@@ -86,3 +86,20 @@ test("the tool server lists its tools and answers a call", async () => {
   assert.strictEqual(bad.result.isError, true);
   assert.strictEqual(await mcp.handle({ jsonrpc: "2.0", method: "notifications/initialized" }), null);
 });
+
+test("the API prefers the hourly file, and refuses a partial or an older one", async () => {
+  const { load } = require("../lib/serve");
+  const snapshot = require("../data/latest.json");
+  const later = new Date(Date.parse(snapshot.built_at) + 3600e3).toISOString();
+  const serve = (body, ok = true) => async () => ({ ok, json: async () => body });
+  const fresh = await load({ env: {}, fetchImpl: serve({ ...snapshot, built_at: later }) });
+  assert.equal(fresh.served, "hourly");
+  assert.equal(fresh.data.built_at, later);
+  const { refreshed } = require("../lib/serve");
+  const far = Date.now() + 3600e3; // past the in-memory keep, so each case is fetched again
+  assert.equal(await refreshed(serve({ ...snapshot, built_at: later, currencies: [] }), far), null);
+  assert.equal(await refreshed(serve({ ...snapshot }), far), null);
+  assert.equal(await refreshed(serve({}, false), far), null);
+  const down = await load({ env: {}, fetchImpl: async () => { throw new Error("offline"); } });
+  assert.ok(["hourly", "snapshot"].includes(down.served));
+});

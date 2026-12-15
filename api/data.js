@@ -1,4 +1,4 @@
-// GET /api/data: the whole dataset as JSON, marked `served: "live"` or `served: "snapshot"`.
+// GET /api/data: the whole dataset as JSON, marked `served: "live"`, `"hourly"` or `"snapshot"`.
 const { load, send } = require("../lib/serve");
 module.exports = async (req, res) => {
   const { served, data } = await load();

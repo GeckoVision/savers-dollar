@@ -106,7 +106,7 @@ CoinGecko data is the whole product. Nothing on the page or in the API comes fro
 | On-chain (GeckoTerminal) `/search/pools?query=<symbol>&network=solana` | [copycats/build_copycats.py](copycats/build_copycats.py) | The look-alike count, `/api/lookalikes` |
 | `/coins/solana/contract/<mint>` | `copycats/build_copycats.py` | Confirms each real mint's name and CoinGecko id |
 
-Without a key the public plan gives one year of history. With `COINGECKO_PRO_API_KEY` on the host, the 3 and 5 year windows open and the data is rebuilt each hour.
+The data is rebuilt from CoinGecko every hour by a scheduled job (`.github/workflows/refresh.yml`), with no key: the public plan gives one year of history. The API reads the newest file and says which one it served (`"served": "hourly"`, or `"snapshot"` when the newest file cannot be reached). With `COINGECKO_PRO_API_KEY` on the host, the 3 and 5 year windows open and each answer is rebuilt from CoinGecko (`"served": "live"`).
 
 ### Attribution
 
