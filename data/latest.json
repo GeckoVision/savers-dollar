@@ -1,6 +1,6 @@
 {
   "dataset": "savers-dollar",
-  "built_at": "2026-12-15T17:14:18.855Z",
+  "built_at": "2026-12-15T19:36:51.605Z",
   "coingecko_plan": "public",
   "windows_years": [
     1
@@ -17,14 +17,14 @@
       "country": "Argentina",
       "unit": "pesos",
       "group": "local",
-      "price_now": 1627.8864,
+      "price_now": 1627.8096,
       "windows": [
         {
           "years": 1,
           "start_date": "2025-12-16",
           "end_date": "2026-12-15",
           "start_price": 1450.2782,
-          "end_price": 1627.8864,
+          "end_price": 1627.8096,
           "change_pct": 12.2,
           "thousand_today": 1122,
           "low": 1354.5164,
@@ -281,7 +281,7 @@
           ],
           [
             "2026-12-15",
-            112.25
+            112.24
           ]
         ]
       },
@@ -289,7 +289,7 @@
         {
           "what": "daily price of 1 USDC in this currency",
           "url": "https://api.coingecko.com/api/v3/coins/usd-coin/market_chart?vs_currency=ars&days=365&interval=daily",
-          "read_at": "2026-12-15T17:14:18.855Z"
+          "read_at": "2026-12-15T19:36:51.605Z"
         }
       ]
     },
@@ -298,14 +298,14 @@
       "country": "Turkey",
       "unit": "lira",
       "group": "local",
-      "price_now": 51.2084,
+      "price_now": 51.2083,
       "windows": [
         {
           "years": 1,
           "start_date": "2025-12-16",
           "end_date": "2026-12-15",
           "start_price": 42.7151,
-          "end_price": 51.2084,
+          "end_price": 51.2083,
           "change_pct": 19.9,
           "thousand_today": 1199,
           "low": 42.7151,
@@ -570,7 +570,7 @@
         {
           "what": "daily price of 1 USDC in this currency",
           "url": "https://api.coingecko.com/api/v3/coins/usd-coin/market_chart?vs_currency=try&days=365&interval=daily",
-          "read_at": "2026-12-15T17:15:03.192Z"
+          "read_at": "2026-12-15T19:37:00.913Z"
         }
       ]
     },
@@ -579,14 +579,14 @@
       "country": "Nigeria",
       "unit": "naira",
       "group": "local",
-      "price_now": 1368.4844,
+      "price_now": 1368.4804,
       "windows": [
         {
           "years": 1,
           "start_date": "2025-12-16",
           "end_date": "2026-12-15",
           "start_price": 1453.292,
-          "end_price": 1368.4844,
+          "end_price": 1368.4804,
           "change_pct": -5.8,
           "thousand_today": 942,
           "low": 1321.3701,
@@ -851,7 +851,7 @@
         {
           "what": "daily price of 1 USDC in this currency",
           "url": "https://api.coingecko.com/api/v3/coins/usd-coin/market_chart?vs_currency=ngn&days=365&interval=daily",
-          "read_at": "2026-12-15T17:15:14.565Z"
+          "read_at": "2026-12-15T19:37:10.161Z"
         }
       ]
     },
@@ -860,14 +860,14 @@
       "country": "Brazil",
       "unit": "reais",
       "group": "local",
-      "price_now": 5.7689,
+      "price_now": 5.7685,
       "windows": [
         {
           "years": 1,
           "start_date": "2025-12-16",
           "end_date": "2026-12-15",
           "start_price": 5.5102,
-          "end_price": 5.7689,
+          "end_price": 5.7685,
           "change_pct": 4.7,
           "thousand_today": 1047,
           "low": 4.9069,
@@ -1124,7 +1124,7 @@
           ],
           [
             "2026-12-15",
-            104.7
+            104.69
           ]
         ]
       },
@@ -1132,7 +1132,7 @@
         {
           "what": "daily price of 1 USDC in this currency",
           "url": "https://api.coingecko.com/api/v3/coins/usd-coin/market_chart?vs_currency=brl&days=365&interval=daily",
-          "read_at": "2026-12-15T17:15:24.377Z"
+          "read_at": "2026-12-15T19:37:19.354Z"
         }
       ]
     },
@@ -1141,16 +1141,16 @@
       "country": "Mexico",
       "unit": "pesos",
       "group": "local",
-      "price_now": 19.8058,
+      "price_now": 19.8052,
       "windows": [
         {
           "years": 1,
           "start_date": "2025-12-16",
           "end_date": "2026-12-15",
           "start_price": 17.9644,
-          "end_price": 19.8058,
-          "change_pct": 10.3,
-          "thousand_today": 1103,
+          "end_price": 19.8052,
+          "change_pct": 10.2,
+          "thousand_today": 1102,
           "low": 16.8869,
           "high": 20.0092,
           "worst_drop_pct": -6.9
@@ -1413,7 +1413,7 @@
         {
           "what": "daily price of 1 USDC in this currency",
           "url": "https://api.coingecko.com/api/v3/coins/usd-coin/market_chart?vs_currency=mxn&days=365&interval=daily",
-          "read_at": "2026-12-15T17:15:33.632Z"
+          "read_at": "2026-12-15T19:37:28.527Z"
         }
       ]
     },
@@ -1422,14 +1422,14 @@
       "country": "Chile",
       "unit": "pesos",
       "group": "local",
-      "price_now": 1030.5681,
+      "price_now": 1030.5136,
       "windows": [
         {
           "years": 1,
           "start_date": "2025-12-16",
           "end_date": "2026-12-15",
           "start_price": 917.4451,
-          "end_price": 1030.5681,
+          "end_price": 1030.5136,
           "change_pct": 12.3,
           "thousand_today": 1123,
           "low": 854.6784,
@@ -1686,7 +1686,7 @@
           ],
           [
             "2026-12-15",
-            112.33
+            112.32
           ]
         ]
       },
@@ -1694,7 +1694,7 @@
         {
           "what": "daily price of 1 USDC in this currency",
           "url": "https://api.coingecko.com/api/v3/coins/usd-coin/market_chart?vs_currency=clp&days=365&interval=daily",
-          "read_at": "2026-12-15T17:15:42.873Z"
+          "read_at": "2026-12-15T19:37:37.720Z"
         }
       ]
     },
@@ -1975,7 +1975,7 @@
         {
           "what": "daily price of 1 USDC in this currency",
           "url": "https://api.coingecko.com/api/v3/coins/usd-coin/market_chart?vs_currency=eur&days=365&interval=daily",
-          "read_at": "2026-12-15T17:17:02.184Z"
+          "read_at": "2026-12-15T19:37:46.930Z"
         }
       ]
     },
@@ -2256,7 +2256,7 @@
         {
           "what": "daily price of 1 USDC in this currency",
           "url": "https://api.coingecko.com/api/v3/coins/usd-coin/market_chart?vs_currency=gbp&days=365&interval=daily",
-          "read_at": "2026-12-15T17:17:11.517Z"
+          "read_at": "2026-12-15T19:39:06.243Z"
         }
       ]
     }
@@ -2283,7 +2283,7 @@
       {
         "what": "daily USDC price in US dollars, 365 days",
         "url": "https://api.coingecko.com/api/v3/coins/usd-coin/market_chart?vs_currency=usd&days=365&interval=daily",
-        "read_at": "2026-12-15T17:17:20.756Z"
+        "read_at": "2026-12-15T19:39:15.608Z"
       }
     ]
   },
@@ -2291,13 +2291,13 @@
     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
     "name": "USD Coin",
     "coingecko_id": "usd-coin",
-    "price_usd": 1.0025,
-    "volume_24h_usd": 527532859,
+    "price_usd": 1.0022,
+    "volume_24h_usd": 542400343,
     "_sources": [
       {
         "what": "USDC on Solana, onchain price and 24 hour volume",
         "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-        "read_at": "2026-12-15T17:17:29.993Z"
+        "read_at": "2026-12-15T19:39:24.751Z"
       }
     ]
   },
