@@ -28,4 +28,4 @@ http
     res.setHeader("content-type", types[path.extname(file)] || "application/octet-stream");
     fs.createReadStream(file).pipe(res);
   })
-  .listen(4173, () => console.log("The Saver's Dollar: http://localhost:4173"));
+  .listen(4173, () => console.log("The Dollar's Saver: http://localhost:4173"));

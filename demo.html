@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>The Saver's Dollar: demo</title>
+    <title>The Dollar's Saver: demo</title>
     <meta name="description" content="Local money against digital dollars, country by country, as a free API for apps and agents. Ask in plain words. Every number comes from CoinGecko data." />
-    <meta property="og:title" content="The Saver's Dollar" />
+    <meta property="og:title" content="The Dollar's Saver" />
     <meta property="og:description" content="Local money against digital dollars, as a free API for apps and agents. Every number sourced." />
     <meta property="og:image" content="/api/card?c=ars" />
     <style>
@@ -214,10 +214,10 @@
     </style>
   </head>
   <body>
-    <div class="bar-top"><a href="/">← The Saver's Dollar: what it is and how it works</a></div>
+    <div class="bar-top"><a href="/">← The Dollar's Saver: what it is and how it works</a></div>
     <header class="top">
       <div class="wrap">
-        <a class="mark" href="/">The Saver's Dollar</a>
+        <a class="mark" href="/">The Dollar's Saver</a>
         <nav aria-label="Sections">
           <a href="#countries">Countries</a>
           <a href="#dollar">The dollar itself</a>
@@ -322,7 +322,7 @@
             </article>
             <article class="card">
               <h3>On your own page</h3>
-              <pre>&lt;img src="<span class="host"></span>/api/card?c=ars" alt="Argentina: the saver's dollar"&gt;</pre>
+              <pre>&lt;img src="<span class="host"></span>/api/card?c=ars" alt="Argentina: the dollar's saver"&gt;</pre>
               <p>A picture that stays current. If you show the numbers, show the CoinGecko credit beside them; the "Copy embed code" button on each country card adds it.</p>
             </article>
           </div>
@@ -368,7 +368,7 @@
         <p id="attr">Price data provided by <a href="https://www.coingecko.com/?utm_source=saversdollar&amp;utm_medium=referral" rel="noopener">CoinGecko</a>. On-chain data provided by <a href="https://www.geckoterminal.com/?utm_source=saversdollar&amp;utm_medium=referral" rel="noopener">GeckoTerminal</a>.</p>
         <p>Built for the Long Tail hackathon, Analytics, Data &amp; Media track. Made by Gecko.</p>
       </div>
-      <p class="wordmark" aria-hidden="true">saver's dollar</p>
+      <p class="wordmark" aria-hidden="true">dollar's saver</p>
     </footer>
 
     <script>
@@ -493,7 +493,7 @@
           const foot = el("footer");
           const copy = el("button", { type: "button" }, "Copy embed code");
           copy.addEventListener("click", async () => {
-            const code = `<img src="${location.origin}/api/card?c=${c.code}&y=${YEARS}" alt="${c.country}: the saver's dollar" width="600">\n<p>Price data provided by <a href="https://www.coingecko.com/?utm_source=saversdollar&utm_medium=referral">CoinGecko</a></p>`;
+            const code = `<img src="${location.origin}/api/card?c=${c.code}&y=${YEARS}" alt="${c.country}: the dollar's saver" width="600">\n<p>Price data provided by <a href="https://www.coingecko.com/?utm_source=saversdollar&utm_medium=referral">CoinGecko</a></p>`;
             try { await navigator.clipboard.writeText(code); copy.textContent = "Copied"; } catch { copy.textContent = "Select the code in the Data section"; }
             setTimeout(() => (copy.textContent = "Copy embed code"), 1800);
           });

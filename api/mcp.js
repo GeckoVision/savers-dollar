@@ -42,7 +42,7 @@ async function handle(msg) {
     return reply({
       protocolVersion: VERSIONS.includes(asked) ? asked : VERSIONS[0],
       capabilities: { tools: {} },
-      serverInfo: { name: "savers-dollar", title: "The Saver's Dollar", version: "1.0.0" },
+      serverInfo: { name: "savers-dollar", title: "The Dollar's Saver", version: "1.0.0" },
       instructions: `Numbers about local money against digital dollars. ${PRICE}. ${ONCHAIN}. Past prices, not a promise; quote the dates.`,
     });
   }

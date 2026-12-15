@@ -26,7 +26,7 @@ function card(cur, years, builtAt) {
   const period = w.years === 1 ? "a year ago" : `${w.years} years ago`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="${esc(`${cur.country}: 1,000 ${cur.unit} turned into digital dollars ${period} are worth ${fmt(w.thousand_today)} ${cur.unit} today. Price data provided by CoinGecko.`)}">
   <rect width="1200" height="630" fill="#fbfaf7"/>
-  <text x="80" y="92" font-family="Georgia, 'Times New Roman', serif" font-size="30" fill="#5c6166">${esc(cur.country)} · the saver's dollar</text>
+  <text x="80" y="92" font-family="Georgia, 'Times New Roman', serif" font-size="30" fill="#5c6166">${esc(cur.country)} · the dollar's saver</text>
   <text x="80" y="176" font-family="Georgia, 'Times New Roman', serif" font-size="46" fill="#14171a">1,000 ${esc(cur.unit)} turned into digital dollars ${period}</text>
   <text x="80" y="238" font-family="Georgia, 'Times New Roman', serif" font-size="46" fill="#14171a">are worth <tspan font-weight="bold" fill="${color}">${fmt(w.thousand_today)} ${esc(cur.unit)}</tspan> today.</text>
   <text x="80" y="306" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="bold" fill="${color}">${up ? "+" : "−"}${Math.abs(w.change_pct)}% in ${esc(cur.unit)}</text>

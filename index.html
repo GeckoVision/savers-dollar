@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>The Saver's Dollar</title>
+    <title>The Dollar's Saver</title>
     <meta name="description" content="Local money against digital dollars, country by country, as a free API for apps and agents. Ask in plain words. Every number comes from CoinGecko data." />
-    <meta property="og:title" content="The Saver's Dollar" />
+    <meta property="og:title" content="The Dollar's Saver" />
     <meta property="og:description" content="Local money against digital dollars, as a free API for apps and agents. Every number sourced." />
     <meta property="og:image" content="/api/card?c=ars" />
     <style>
@@ -261,7 +261,7 @@
     <div class="bar-top"><a href="/demo">Free, no key. Try every answer on the demo page →</a></div>
     <header class="top">
       <div class="wrap">
-        <a class="mark" href="/">The Saver's Dollar</a>
+        <a class="mark" href="/">The Dollar's Saver</a>
         <nav aria-label="Sections">
           <a href="#steps">What it does</a>
           <a href="#how">How it works</a>
@@ -362,7 +362,7 @@
         <p id="attr">Price data provided by <a href="https://www.coingecko.com/?utm_source=saversdollar&amp;utm_medium=referral" rel="noopener">CoinGecko</a>. On-chain data provided by <a href="https://www.geckoterminal.com/?utm_source=saversdollar&amp;utm_medium=referral" rel="noopener">GeckoTerminal</a>. Past prices, not a promise.</p>
         <p>Built for the Long Tail hackathon, Analytics, Data &amp; Media track. Made by Gecko.</p>
       </div>
-      <p class="wordmark" aria-hidden="true">saver's dollar</p>
+      <p class="wordmark" aria-hidden="true">dollar's saver</p>
     </footer>
 
     <script>
@@ -441,8 +441,8 @@
         }
         if (ITEM.html) {
           if (LANG === "cURL") return `curl "${u}" -o argentina.svg`;
-          if (LANG === "JavaScript") return `const img = new Image();\nimg.src = "${u}";\nimg.alt = "Argentina: the saver's dollar";\ndocument.body.append(img);\n\n// show the credit beside it:\n// Price data provided by CoinGecko`;
-          return `# HTML, not Python: paste it into any page\n<img src="${u}"\n     alt="Argentina: the saver's dollar" width="600">\n<p>Price data provided by\n  <a href="https://www.coingecko.com">CoinGecko</a></p>`;
+          if (LANG === "JavaScript") return `const img = new Image();\nimg.src = "${u}";\nimg.alt = "Argentina: the dollar's saver";\ndocument.body.append(img);\n\n// show the credit beside it:\n// Price data provided by CoinGecko`;
+          return `# HTML, not Python: paste it into any page\n<img src="${u}"\n     alt="Argentina: the dollar's saver" width="600">\n<p>Price data provided by\n  <a href="https://www.coingecko.com">CoinGecko</a></p>`;
         }
         if (LANG === "cURL") return `curl "${u}"`;
         if (LANG === "JavaScript") return `const res = await fetch("${u}");\nconst r = await res.json();\n\nconsole.log(${ITEM.use});\nconsole.log(r.attribution); // show this credit beside the number`;

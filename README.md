@@ -1,6 +1,6 @@
-<p align="center"><img src="docs/images/banner.png" alt="The Saver's Dollar: local money against digital dollars, for apps and agents. A box where you ask a question and get the number back." width="720" /></p>
+<p align="center"><img src="docs/images/banner.png" alt="The Dollar's Saver: local money against digital dollars, for apps and agents. A box where you ask a question and get the number back." width="720" /></p>
 
-# The Saver's Dollar
+# The Dollar's Saver
 
 ![Data](https://img.shields.io/badge/data-CoinGecko%20API-8DC63F)
 ![Solana](https://img.shields.io/badge/Solana-on--chain%20data-black?logo=solana)
@@ -9,13 +9,13 @@
 
 **Local money against digital dollars, for apps and agents.**
 
-The Saver's Dollar is a free API and a page. Ask what 1,000 pesos, lira or naira became after a year in digital dollars (USDC), and get the number, the dates and the CoinGecko address it was read from.
+The Dollar's Saver is a free API and a page. Ask what 1,000 pesos, lira or naira became after a year in digital dollars (USDC), and get the number, the dates and the CoinGecko address it was read from.
 
 **[Open the page](https://savers-dollar.vercel.app)** · **[Ask the API](https://savers-dollar.vercel.app/api/ask?q=What%20did%20the%20dollar%20do%20in%20Argentina%3F)** · Demo video: _added after upload_
 
 Track: Analytics, Data & Media (Superteam Long Tail).
 
-## The Saver's Dollar in 30 seconds
+## The Dollar's Saver in 30 seconds
 
 | | |
 | --- | --- |
