@@ -1,5 +1,5 @@
 // A local server with no dependencies: node scripts/dev.js, then open http://localhost:4173
-// It serves the page and runs the two API files the same way the host does.
+// It serves the page and runs the API files the same way the host does.
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -12,9 +12,15 @@ http
     const url = new URL(req.url, "http://localhost");
     res.status = (code) => { res.statusCode = code; return res; };
     res.send = (body) => res.end(body);
-    if (url.pathname === "/api/data" || url.pathname === "/api/card") {
+    const api = url.pathname.match(/^\/api\/([a-z]+)$/);
+    if (api && fs.existsSync(path.join(root, "api", api[1] + ".js"))) {
       req.query = Object.fromEntries(url.searchParams);
-      return require(path.join(root, "api", url.pathname.slice(5) + ".js"))(req, res);
+      if (req.method === "POST") {
+        let raw = "";
+        for await (const chunk of req) raw += chunk;
+        try { req.body = JSON.parse(raw); } catch { req.body = null; }
+      }
+      return require(path.join(root, "api", api[1] + ".js"))(req, res);
     }
     const file = path.normalize(path.join(root, url.pathname === "/" ? "index.html" : url.pathname));
     if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) return res.status(404).end("Not found");

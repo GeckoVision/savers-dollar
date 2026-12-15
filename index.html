@@ -4,67 +4,139 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>The Saver's Dollar</title>
-    <meta name="description" content="What local money kept against digital dollars, country by country, with every number traced to CoinGecko data. Open data and cards you can embed." />
+    <meta name="description" content="Local money against digital dollars, country by country, as a free API for apps and agents. Ask in plain words. Every number comes from CoinGecko data." />
     <meta property="og:title" content="The Saver's Dollar" />
-    <meta property="og:description" content="What local money kept against digital dollars, country by country. Open data, every number sourced." />
+    <meta property="og:description" content="Local money against digital dollars, as a free API for apps and agents. Every number sourced." />
     <meta property="og:image" content="/api/card?c=ars" />
     <style>
       :root {
-        --bg: #fbfaf7;
+        --bg: #ffffff;
         --panel: #ffffff;
-        --ink: #14171a;
-        --muted: #5c6166;
-        --rule: #e4e1d8;
+        --soft: #f6f7f9;
+        --ink: #0a0a0a;
+        --muted: #5f6673;
+        --rule: #e5e7eb;
+        --accent: #2563eb;
+        --accent-ink: #1d4ed8;
+        --accent-soft: #e6edff;
+        --dot: #b9ccfb;
         --up: #0b6b4f;
-        --up-soft: #dff1ea;
         --down: #b4472e;
-        --down-soft: #f7e3dc;
-        --link: #0a4f8a;
-        --display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-        --body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        --link: #1d4ed8;
+        --body: Inter, "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         color-scheme: light;
       }
+      .on-dark { display: none; }
       @media (prefers-color-scheme: dark) {
         :root:not([data-theme="light"]) {
-          --bg: #121416;
-          --panel: #1a1d20;
-          --ink: #eef0f1;
-          --muted: #a3a9ae;
-          --rule: #2c3136;
+          --bg: #0b0c0f;
+          --panel: #131519;
+          --soft: #131519;
+          --ink: #f3f4f6;
+          --muted: #a0a7b3;
+          --rule: #272b33;
+          --accent: #2f6bf0;
+          --accent-ink: #8ab4ff;
+          --accent-soft: #162443;
+          --dot: #2a437f;
           --up: #4cc39c;
-          --up-soft: #17382f;
           --down: #ef8a6f;
-          --down-soft: #40241c;
-          --link: #7db9ee;
+          --link: #8ab4ff;
           color-scheme: dark;
         }
+        :root:not([data-theme="light"]) .on-light { display: none; }
+        :root:not([data-theme="light"]) .on-dark { display: block; }
       }
+      :root[data-theme="dark"] {
+        --bg: #0b0c0f;
+        --panel: #131519;
+        --soft: #131519;
+        --ink: #f3f4f6;
+        --muted: #a0a7b3;
+        --rule: #272b33;
+        --accent: #2f6bf0;
+        --accent-ink: #8ab4ff;
+        --accent-soft: #162443;
+        --dot: #2a437f;
+        --up: #4cc39c;
+        --down: #ef8a6f;
+        --link: #8ab4ff;
+        color-scheme: dark;
+      }
+      :root[data-theme="dark"] .on-light { display: none; }
+      :root[data-theme="dark"] .on-dark { display: block; }
       *, *::before, *::after { box-sizing: border-box; }
-      body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); }
-      .wrap { max-width: 1040px; margin: 0 auto; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); -webkit-font-smoothing: antialiased; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); }
       a { color: var(--link); }
-      h1, h2, h3 { font-family: var(--display); font-weight: 600; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
-      header.top { padding-block: 18px; border-bottom: 1px solid var(--rule); }
-      header.top .wrap { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-      .mark { font-family: var(--display); font-size: 1.125rem; font-weight: 700; }
-      .mark span { color: var(--up); }
-      .top nav { display: flex; gap: 16px; font-size: 0.9375rem; }
-      .hero { padding-block: 44px 28px; }
-      .eyebrow { font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-      .hero h1 { font-size: clamp(2rem, 6.2vw, 3.5rem); line-height: 1.08; margin-top: 10px; max-width: 18ch; }
-      .hero h1 .up { color: var(--up); }
-      .hero h1 .down { color: var(--down); }
-      .hero p { max-width: 60ch; color: var(--muted); font-size: 1.0625rem; margin: 16px 0 0; }
-      .asof { margin-top: 14px; font-size: 0.875rem; color: var(--muted); }
-      section { padding-block: 28px; border-top: 1px solid var(--rule); }
-      section > .wrap > h2 { font-size: clamp(1.375rem, 3.4vw, 1.875rem); }
-      .lede { color: var(--muted); max-width: 64ch; margin: 8px 0 0; }
-      .seg { display: inline-flex; margin-top: 16px; border: 1px solid var(--rule); border-radius: 999px; overflow: hidden; background: var(--panel); }
+      h1, h2, h3 { font-family: var(--body); font-weight: 500; margin: 0; text-wrap: balance; letter-spacing: -0.03em; }
+      .bar-top { background: var(--soft); border-bottom: 1px solid var(--rule); text-align: center; font-size: 0.875rem; padding: 9px 16px; }
+      .bar-top a { color: var(--ink); text-decoration: none; }
+      .bar-top a:hover { text-decoration: underline; }
+      header.top { padding-block: 14px; }
+      header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; }
+      .mark { font-size: 1.125rem; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+      .top nav { display: flex; gap: 22px; font-size: 0.9375rem; flex-wrap: wrap; }
+      .top nav a { color: var(--muted); text-decoration: none; }
+      .top nav a:hover { color: var(--ink); }
+      .acts { display: flex; gap: 8px; }
+      .pill { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 0.9375rem; font-weight: 500; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--rule); background: var(--panel); color: var(--ink); text-decoration: none; cursor: pointer; white-space: nowrap; }
+      .pill.dark { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+      .pill.blue { border-color: var(--accent); color: var(--accent-ink); }
+      .pill:hover { filter: brightness(0.96); }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .hero { position: relative; overflow: hidden; }
+      .hero .wrap { position: relative; padding-block: 56px 40px; text-align: center; }
+      /* The dotted bands at the sides are decoration only. */
+      .dots { position: absolute; top: 0; bottom: 0; width: 30%; pointer-events: none; background-image: radial-gradient(circle, var(--dot) 1.7px, transparent 2.2px); background-size: 12px 12px; }
+      .dots.l { left: 0; -webkit-mask-image: linear-gradient(118deg, #000 0%, transparent 34%, transparent 52%, #000 64%, transparent 82%); mask-image: linear-gradient(118deg, #000 0%, transparent 34%, transparent 52%, #000 64%, transparent 82%); }
+      .dots.r { right: 0; -webkit-mask-image: linear-gradient(242deg, #000 0%, transparent 30%, transparent 48%, #000 62%, transparent 80%); mask-image: linear-gradient(242deg, #000 0%, transparent 30%, transparent 48%, #000 62%, transparent 80%); }
+      .credit { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; font-size: 0.875rem; color: var(--muted); margin: 16px 0 0; }
+      .credit.mid { justify-content: center; margin: 0; }
+      .credit span { display: inline-flex; align-items: center; gap: 10px; }
+      .credit a { display: block; line-height: 0; }
+      .credit img { height: 22px; width: auto; }
+      .hero h1 { font-size: clamp(2.125rem, 6vw, 4rem); line-height: 1.04; margin: 14px auto 0; max-width: 17ch; }
+      .hero .sub { max-width: 58ch; margin: 18px auto 0; color: var(--muted); font-size: 1.0625rem; }
+      .hero .sub .up { color: var(--up); font-weight: 600; }
+      .hero .sub .down { color: var(--down); font-weight: 600; }
+      .cta { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+      .cta .pill { padding: 12px 22px; font-size: 1rem; }
+      .ask { max-width: 800px; margin: 28px auto 0; background: var(--accent); border-radius: 30px; padding: 30px; box-shadow: 0 0 0 7px var(--accent-soft); background-image: radial-gradient(circle, rgba(255, 255, 255, 0.34) 1.5px, transparent 2px); background-size: 14px 14px; text-align: left; }
+      .askbox { background: var(--panel); border-radius: 18px; padding: 14px; box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.28); min-width: 0; }
+      .tabs { display: inline-flex; flex-wrap: wrap; gap: 2px; background: var(--soft); border-radius: 12px; padding: 4px; max-width: 100%; }
+      .tabs button { font: inherit; font-size: 0.9375rem; padding: 7px 13px; border: 0; border-radius: 9px; background: none; color: var(--muted); cursor: pointer; }
+      .tabs button[aria-selected="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12); }
+      .askrow { display: flex; gap: 10px; align-items: center; margin-top: 12px; }
+      .askrow .verb { font: 600 0.75rem var(--mono); color: var(--accent-ink); background: var(--accent-soft); border-radius: 6px; padding: 4px 7px; }
+      .askrow input { flex: 1; min-width: 0; font: 1rem var(--mono); color: var(--ink); background: none; border: 0; padding: 12px 4px; }
+      .askrow input:focus { outline: none; }
+      .askrow input::placeholder { color: var(--muted); opacity: 0.75; }
+      .go { flex: none; width: 60px; height: 44px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font-size: 1.25rem; cursor: pointer; }
+      .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+      .chips button { font: inherit; font-size: 0.8125rem; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--rule); background: var(--panel); color: var(--muted); cursor: pointer; }
+      .chips button:hover { color: var(--ink); border-color: var(--muted); }
+      .result { margin-top: 12px; border-top: 1px solid var(--rule); padding-top: 12px; }
+      .result .answer { font-size: 1.125rem; line-height: 1.45; margin: 0; letter-spacing: -0.01em; }
+      .result .meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin-top: 10px; font-size: 0.8125rem; color: var(--muted); }
+      .result .meta code { border: 0; background: var(--soft); }
+      .result .meta a { font-size: 0.8125rem; }
+      .result pre { margin: 10px 0 0; max-height: 250px; overflow: auto; background: var(--soft); border-radius: 10px; padding: 12px; font: 0.8125rem/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+      .result > img { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--rule); margin-top: 10px; }
+      .asof { margin-top: 16px; font-size: 0.8125rem; color: var(--muted); }
+      section { padding-block: 56px; border-top: 1px solid var(--rule); }
+      .head { text-align: center; }
+      .head h2 { font-size: clamp(1.625rem, 4vw, 2.5rem); line-height: 1.1; }
+      .lede { color: var(--muted); max-width: 62ch; margin: 12px auto 0; }
+      .seg { display: inline-flex; margin-top: 18px; border: 1px solid var(--rule); border-radius: 999px; overflow: hidden; background: var(--panel); }
       .seg button { font: inherit; font-size: 0.9375rem; padding: 6px 16px; border: 0; background: none; color: var(--muted); cursor: pointer; }
       .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
       .seg button:disabled { opacity: 0.45; cursor: not-allowed; }
+      .board { margin-top: 26px; border: 1px solid var(--rule); border-radius: 20px; padding: 22px; background: var(--panel); }
       /* Ranked bars: the zero line sits at a fixed place, gains grow right, losses left. */
-      .rank { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 10px; }
+      .rank { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
       .rank li { display: grid; grid-template-columns: minmax(96px, 150px) 1fr minmax(64px, auto); gap: 12px; align-items: center; }
       .rank .who { font-weight: 600; }
       .rank .who small { display: block; font-weight: 400; color: var(--muted); font-size: 0.8125rem; }
@@ -73,11 +145,11 @@
       .bar { position: absolute; top: 3px; bottom: 3px; border-radius: 4px; min-width: 2px; }
       .bar.up { left: 25%; background: var(--up); border-radius: 0 4px 4px 0; }
       .bar.down { right: 75%; background: var(--down); border-radius: 4px 0 0 4px; }
-      .rank .val { font-variant-numeric: tabular-nums; font-weight: 700; text-align: right; }
-      .legend { margin-top: 14px; font-size: 0.875rem; color: var(--muted); display: flex; gap: 18px; flex-wrap: wrap; }
+      .rank .val { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+      .legend { margin: 16px 0 0; font-size: 0.875rem; color: var(--muted); display: flex; gap: 18px; flex-wrap: wrap; }
       .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
-      .cards { margin-top: 20px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
-      .card { background: var(--panel); border: 1px solid var(--rule); border-radius: 14px; padding: 18px; min-width: 0; }
+      .cards { margin-top: 18px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+      .card { background: var(--panel); border: 1px solid var(--rule); border-radius: 18px; padding: 20px; min-width: 0; }
       .card h3 { font-size: 1.25rem; }
       .card .say { margin: 8px 0 0; font-size: 1rem; }
       .card .say b.up { color: var(--up); }
@@ -87,56 +159,134 @@
       .tip { position: absolute; top: -6px; transform: translate(-50%, -100%); background: var(--ink); color: var(--bg); font-size: 0.75rem; padding: 3px 8px; border-radius: 6px; white-space: nowrap; pointer-events: none; }
       .facts { margin: 12px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; font-size: 0.875rem; }
       .facts span { display: block; color: var(--muted); font-size: 0.75rem; }
-      .facts b { font-variant-numeric: tabular-nums; }
+      .facts b { font-variant-numeric: tabular-nums; font-weight: 600; }
       .card footer { margin-top: 14px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 0.8125rem; }
-      .card button { font: inherit; font-size: 0.8125rem; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); cursor: pointer; }
-      .stats { margin-top: 18px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-      .stat { background: var(--panel); border: 1px solid var(--rule); border-radius: 14px; padding: 16px; }
-      .stat .n { font-family: var(--display); font-size: 2rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
-      .stat p { margin: 6px 0 0; color: var(--muted); font-size: 0.9375rem; }
-      .scroll { overflow-x: auto; margin-top: 16px; }
+      .card button { font: inherit; font-size: 0.8125rem; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--panel); color: var(--ink); cursor: pointer; }
+      .stats { margin-top: 26px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+      .stat { background: var(--panel); border: 1px solid var(--rule); border-radius: 18px; padding: 20px; }
+      .stat .n { font-size: 1.875rem; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+      .stat p { margin: 8px 0 0; color: var(--muted); font-size: 0.9375rem; }
+      .sub-h { margin-top: 40px; font-size: 1.375rem; text-align: center; }
+      .scroll { overflow-x: auto; }
       table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 0.9375rem; }
-      th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--rule); }
+      th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+      tr:last-child td { border-bottom: 0; }
       td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
       th { font-size: 0.8125rem; color: var(--muted); font-weight: 600; }
-      .note { margin-top: 12px; font-size: 0.875rem; color: var(--muted); max-width: 70ch; }
-      ul.plain { margin: 12px 0 0; padding-left: 1.1rem; max-width: 70ch; }
+      .note { margin-top: 14px; font-size: 0.875rem; color: var(--muted); max-width: 72ch; }
+      ul.plain { margin: 14px auto 0; padding-left: 1.1rem; max-width: 72ch; }
       ul.plain li + li { margin-top: 6px; }
-      code { font: 0.875rem ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
-      footer.end { padding-block: 26px 40px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.875rem; }
+      code { font: 0.875rem var(--mono); background: var(--soft); border: 1px solid var(--rule); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+      .two { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 14px; }
+      .two .card h3 { font-size: 1.125rem; }
+      .two pre { margin: 10px 0 0; background: var(--soft); border-radius: 10px; padding: 12px; font: 0.8125rem/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+      .two p { margin: 8px 0 0; color: var(--muted); font-size: 0.9375rem; }
+      .hl { color: var(--accent-ink); }
+      .prods { margin-top: 26px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+      .prod { display: flex; flex-direction: column; gap: 8px; }
+      .prod h3 { font-size: 1.25rem; }
+      .prod p { margin: 0; color: var(--muted); font-size: 0.9375rem; flex: 1; }
+      .prod code { align-self: flex-start; }
+      .prod .pill { align-self: flex-start; padding: 6px 14px; font-size: 0.875rem; margin-top: 4px; }
+      .bignum { margin-top: 26px; border: 1px solid var(--rule); border-radius: 20px; padding: 34px 22px; text-align: center; background: var(--panel); background-image: radial-gradient(circle, var(--dot) 1.2px, transparent 1.7px); background-size: 14px 14px; }
+      .bignum .n { font-size: clamp(3.25rem, 12vw, 6.5rem); font-weight: 500; letter-spacing: -0.05em; line-height: 1; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+      .bignum p { margin: 12px auto 0; max-width: 46ch; color: var(--muted); }
+      .codebox { margin-top: 14px; border: 1px solid var(--rule); border-radius: 18px; background: var(--panel); padding: 14px; min-width: 0; }
+      .codebox pre { margin: 12px 0 0; background: var(--soft); border-radius: 10px; padding: 14px; font: 0.8125rem/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+      .faq { max-width: 760px; margin: 26px auto 0; }
+      .faq details { border-bottom: 1px solid var(--rule); padding: 14px 2px; }
+      .faq summary { cursor: pointer; font-weight: 500; font-size: 1.0625rem; }
+      .faq p { margin: 10px 0 0; color: var(--muted); max-width: 68ch; }
+      .final { text-align: center; }
+      .final .n { font-size: clamp(3.5rem, 13vw, 7rem); font-weight: 500; letter-spacing: -0.05em; line-height: 1; }
+      .wordmark { font-size: clamp(2.75rem, 13.5vw, 11rem); font-weight: 600; letter-spacing: -0.06em; line-height: 0.9; color: var(--rule); text-align: center; white-space: nowrap; overflow: hidden; margin: 26px 0 0; user-select: none; }
+      footer.end { padding-block: 28px 44px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.875rem; }
       .hidden { display: none !important; }
-      @media (max-width: 520px) {
+      @media (max-width: 760px) {
+        .top nav { display: none; }
+        .dots { display: none; }
+        .ask { padding: 14px; border-radius: 22px; }
+        .hero .wrap { padding-block: 34px 28px; }
+        section { padding-block: 40px; }
+        .board { padding: 14px; }
         .rank li { grid-template-columns: 92px 1fr 58px; gap: 8px; }
       }
     </style>
   </head>
   <body>
+    <div class="bar-top"><a href="#api">Free, no key: every number on this page is one GET request away →</a></div>
     <header class="top">
       <div class="wrap">
-        <span class="mark">The Saver's <span>Dollar</span></span>
+        <a class="mark" href="/">The Saver's Dollar</a>
         <nav aria-label="Sections">
           <a href="#countries">Countries</a>
           <a href="#dollar">The dollar itself</a>
-          <a href="#data">Data</a>
+          <a href="#api">API</a>
+          <a href="#connect">Assistants</a>
+          <a href="#data">About the numbers</a>
         </nav>
+        <div class="acts">
+          <a class="pill" href="https://github.com/GeckoVision/savers-dollar" rel="noopener">GitHub</a>
+          <a class="pill dark" href="#api">Get the API</a>
+        </div>
       </div>
     </header>
 
     <main>
-      <div class="wrap hero">
-        <span class="eyebrow">Local money against digital dollars</span>
-        <h1 id="headline">Loading the numbers.</h1>
-        <p>For a saver outside the United States, the question is simple: if I had turned my money into dollars, what would it be worth in my own money today? This page answers it for each country, from CoinGecko's daily prices, and shows where the dollar lost too.</p>
-        <p class="asof" id="asof"></p>
+      <div class="hero">
+        <div class="dots l" aria-hidden="true"></div>
+        <div class="dots r" aria-hidden="true"></div>
+        <div class="wrap">
+          <p class="credit mid"><span>Price data provided by <a href="https://www.coingecko.com/?utm_source=saversdollar&amp;utm_medium=referral" rel="noopener" aria-label="CoinGecko"><img class="on-light" src="/brand/coingecko-lockup-light.svg" alt="CoinGecko" width="100" height="22" /><img class="on-dark" src="/brand/coingecko-lockup-dark.svg" alt="CoinGecko" width="100" height="22" /></a></span></p>
+          <h1>Local money against digital dollars, <span class="hl">for apps and agents</span></h1>
+          <p class="sub" id="headline">Loading the numbers.</p>
+          <div class="cta">
+            <button class="pill dark" type="button" id="cta-ask">Ask a question</button>
+            <a class="pill blue" href="#connect">Connect an assistant</a>
+          </div>
+          <div class="ask">
+            <div class="askbox">
+              <div class="tabs" role="tablist" aria-label="What to ask" id="tabs"></div>
+              <form class="askrow" id="askform">
+                <span class="verb" id="verb">ASK</span>
+                <input id="q" type="text" autocomplete="off" spellcheck="false" aria-label="Your question, or an API path" />
+                <button class="go" type="submit" aria-label="Send">→</button>
+              </form>
+              <div class="chips" id="chips"></div>
+              <div class="result hidden" id="result" aria-live="polite"></div>
+            </div>
+          </div>
+          <p class="asof" id="asof"></p>
+        </div>
       </div>
+
+      <section id="products">
+        <div class="wrap">
+          <div class="head">
+            <h2>Give your app <span class="hl">the saver's view of the dollar</span></h2>
+            <p class="lede">Four answers, each one request. CoinGecko is the source; this API does the working out and shows it.</p>
+          </div>
+          <div class="prods">
+            <article class="card prod"><h3>Ask</h3><p>A question in plain words, answered in one sentence with the data behind it.</p><code>/api/ask?q=…</code><button class="pill" type="button" data-try="ask">Try it</button></article>
+            <article class="card prod"><h3>Country</h3><p>What 1,000 of local money became after a year in digital dollars, with the deepest fall on the way.</p><code>/api/country?c=ars</code><button class="pill" type="button" data-try="country">Try it</button></article>
+            <article class="card prod"><h3>Dollar</h3><p>Whether USDC held its price in US dollars, and what it trades at on Solana now.</p><code>/api/dollar</code><button class="pill" type="button" data-try="dollar">Try it</button></article>
+            <article class="card prod"><h3>Look-alikes</h3><p>Tokens on Solana that use a real digital dollar's name, and the address of the real one.</p><code>/api/lookalikes</code><button class="pill" type="button" data-try="lookalikes">Try it</button></article>
+          </div>
+        </div>
+      </section>
 
       <section id="countries">
         <div class="wrap">
-          <h2>1,000 of local money, turned into digital dollars</h2>
-          <p class="lede">The change in the price of one USDC, in each currency. Right of the line the dollar gained; left of it, local money did better.</p>
-          <div class="seg" role="group" aria-label="Period" id="period"></div>
-          <ol class="rank" id="rank"></ol>
-          <p class="legend"><span><i style="background: var(--up)"></i>Dollar gained on local money</span><span><i style="background: var(--down)"></i>Local money gained on the dollar</span></p>
+          <div class="head">
+            <h2>1,000 of local money, <span class="hl">turned into digital dollars</span></h2>
+            <p class="lede">The change in the price of one USDC, in each currency. Right of the line the dollar gained; left of it, local money did better.</p>
+            <div class="seg" role="group" aria-label="Period" id="period"></div>
+          </div>
+          <div class="board">
+            <ol class="rank" id="rank"></ol>
+            <p class="legend"><span><i style="background: var(--up)"></i>Dollar gained on local money</span><span><i style="background: var(--down)"></i>Local money gained on the dollar</span></p>
+            <p class="credit"><span>Price data provided by <a href="https://www.coingecko.com/?utm_source=saversdollar&amp;utm_medium=referral" rel="noopener" aria-label="CoinGecko"><img class="on-light" src="/brand/coingecko-lockup-light.svg" alt="CoinGecko" width="100" height="22" /><img class="on-dark" src="/brand/coingecko-lockup-dark.svg" alt="CoinGecko" width="100" height="22" /></a></span></p>
+          </div>
           <div class="cards" id="cards"></div>
           <p class="note" id="notpriced"></p>
         </div>
@@ -144,35 +294,100 @@
 
       <section id="dollar">
         <div class="wrap">
-          <h2>Is the digital dollar still a dollar?</h2>
-          <p class="lede">A saver holds USDC, not paper. Two checks: its price in US dollars over the last year, and what it trades at on Solana right now.</p>
+          <div class="head">
+            <h2>Is the digital dollar <span class="hl">still a dollar?</span></h2>
+            <p class="lede">A saver holds USDC, not paper. Two checks: its price in US dollars over the last year, and what it trades at on Solana right now.</p>
+          </div>
+          <div class="bignum"><div class="n" id="pegbig">…</div><p id="pegbigtext"></p></div>
           <div class="stats" id="peg"></div>
-          <h3 style="margin-top: 28px; font-size: 1.25rem">Look-alike dollars on Solana</h3>
-          <p class="lede" id="copylede">Tokens that trade under the same name as a real digital dollar. A wallet that shows only the name cannot tell them apart; the address can.</p>
-          <div class="scroll"><table id="copies"></table></div>
+          <h3 class="sub-h">Look-alike dollars on Solana</h3>
+          <p class="lede" id="copylede" style="text-align: center">Tokens that trade under the same name as a real digital dollar. A wallet that shows only the name cannot tell them apart; the address can.</p>
+          <div class="board">
+            <div class="scroll"><table id="copies"></table></div>
+            <p class="credit"><span>Price data provided by <a href="https://www.coingecko.com/?utm_source=saversdollar&amp;utm_medium=referral" rel="noopener" aria-label="CoinGecko"><img class="on-light" src="/brand/coingecko-lockup-light.svg" alt="CoinGecko" width="100" height="22" /><img class="on-dark" src="/brand/coingecko-lockup-dark.svg" alt="CoinGecko" width="100" height="22" /></a></span><span>On-chain data provided by <a href="https://www.geckoterminal.com/?utm_source=saversdollar&amp;utm_medium=referral" rel="noopener" aria-label="GeckoTerminal"><img class="on-light" src="/brand/geckoterminal-lockup-light.svg" alt="GeckoTerminal" width="115" height="22" /><img class="on-dark" src="/brand/geckoterminal-lockup-dark.svg" alt="GeckoTerminal" width="115" height="22" /></a></span></p>
+          </div>
           <details class="note"><summary>How this is counted, and what it cannot see</summary><p id="copymethod"></p></details>
+        </div>
+      </section>
+
+      <section id="api">
+        <div class="wrap">
+          <div class="head">
+            <h2>One API. <span class="hl">Free, no key.</span></h2>
+            <p class="lede">Each answer names the CoinGecko address it was read from and when. Any site may call it from the browser.</p>
+          </div>
+          <div class="board">
+            <div class="scroll">
+              <table>
+                <tr><th scope="col">Request</th><th scope="col">What comes back</th></tr>
+                <tr><td><a href="/api/ask?q=What%20did%20the%20dollar%20do%20in%20Argentina%3F"><code>GET /api/ask?q=…</code></a></td><td>A question in plain words, answered in one sentence with the data behind it. Matched by keyword; no language model writes it.</td></tr>
+                <tr><td><a href="/api/country?c=ars"><code>GET /api/country?c=ars</code></a></td><td>What 1,000 of a country's money became in digital dollars. Without <code>c</code>: every priced currency, ranked.</td></tr>
+                <tr><td><a href="/api/dollar"><code>GET /api/dollar</code></a></td><td>Whether USDC held its price in US dollars, and what it trades at on Solana.</td></tr>
+                <tr><td><a href="/api/lookalikes?symbol=USDC"><code>GET /api/lookalikes?symbol=USDC</code></a></td><td>Tokens on Solana that use a real digital dollar's name, and the address of the real one.</td></tr>
+                <tr><td><a href="/api/card?c=ars"><code>GET /api/card?c=ars</code></a></td><td>One country as a picture that stays current, to embed with an <code>&lt;img&gt;</code> tag.</td></tr>
+                <tr><td><a href="/api/data"><code>GET /api/data</code></a></td><td>The whole dataset in one file.</td></tr>
+              </table>
+            </div>
+          </div>
+          <div class="codebox">
+            <div class="tabs" role="tablist" aria-label="Language" id="langs"></div>
+            <pre id="code"></pre>
+          </div>
+          <div class="two" id="connect">
+            <article class="card">
+              <h3>From an AI assistant</h3>
+              <pre><span class="host"></span>/api/mcp</pre>
+              <p>A Model Context Protocol server with four tools: <code>ask</code>, <code>country</code>, <code>dollar</code>, <code>lookalikes</code>. Add the address as a custom connector in an assistant that accepts one. No key, no sign-in.</p>
+            </article>
+            <article class="card">
+              <h3>On your own page</h3>
+              <pre>&lt;img src="<span class="host"></span>/api/card?c=ars" alt="Argentina: the saver's dollar"&gt;</pre>
+              <p>A picture that stays current. If you show the numbers, show the CoinGecko credit beside them; the "Copy embed code" button on each country card adds it.</p>
+            </article>
+          </div>
         </div>
       </section>
 
       <section id="data">
         <div class="wrap">
-          <h2>The data is open</h2>
-          <ul class="plain">
-            <li>The whole dataset as JSON: <a href="/api/data"><code>/api/data</code></a>. Each record lists the CoinGecko address it was read from and when.</li>
-            <li>A card for any country, as a picture that stays current: <code>&lt;img src="https://<span class="host"></span>/api/card?c=ars" alt="Argentina: the saver's dollar"&gt;</code></li>
-            <li>The numbers are worked out in one file, <code>lib/dollar.js</code>, in the public repository.</li>
-          </ul>
-          <h3 style="margin-top: 22px; font-size: 1.125rem">What these numbers are, and are not</h3>
+          <div class="head">
+            <h2>What these numbers are, <span class="hl">and are not</span></h2>
+          </div>
           <ul class="plain" id="notes"></ul>
+          <ul class="plain">
+            <li>The numbers are worked out in one file, <code>lib/dollar.js</code>, in the <a href="https://github.com/GeckoVision/savers-dollar" rel="noopener">public repository</a>.</li>
+          </ul>
+        </div>
+      </section>
+      <section id="faq">
+        <div class="wrap">
+          <div class="head"><h2>Frequently asked <span class="hl">questions</span></h2></div>
+          <div class="faq">
+            <details><summary>Where do the numbers come from?</summary><p>Every price is read from the CoinGecko API, and the Solana figures from CoinGecko's on-chain API, GeckoTerminal. Each answer lists the address it was read from and when.</p></details>
+            <details><summary>Does a language model write the answers?</summary><p>No. A question is matched by keyword to the dataset, and the sentence is filled with numbers from it. When the data does not hold an answer, the API says so.</p></details>
+            <details><summary>Why are Bolivia and Paraguay missing?</summary><p>CoinGecko does not price digital dollars in bolivianos or guaraníes yet. This API does not guess, so it gives no number for them.</p></details>
+            <details><summary>How far back does it go?</summary><p>One year, the history CoinGecko's public plan gives. The 3 and 5 year windows are built in and open when the host has a CoinGecko plan with longer history.</p></details>
+            <details><summary>What does it cost, and do I need a key?</summary><p>Nothing, and no. Call it from a server or from a browser.</p></details>
+            <details><summary>Is this advice to buy dollars?</summary><p>No. These are past prices, not a promise. The page also shows where local money did better than the dollar.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <section class="final">
+        <div class="wrap">
+          <div class="n" id="finaln">…</div>
+          <p class="lede" id="finaltext"></p>
+          <div class="cta"><a class="pill dark" href="#api">Get the API</a><a class="pill blue" href="#connect">Connect an assistant</a></div>
         </div>
       </section>
     </main>
 
     <footer class="end">
       <div class="wrap">
-        <p id="attr">Price data provided by <a href="https://www.coingecko.com">CoinGecko</a>. Onchain data provided by <a href="https://www.geckoterminal.com">GeckoTerminal</a>.</p>
+        <p id="attr">Price data provided by <a href="https://www.coingecko.com/?utm_source=saversdollar&amp;utm_medium=referral" rel="noopener">CoinGecko</a>. On-chain data provided by <a href="https://www.geckoterminal.com/?utm_source=saversdollar&amp;utm_medium=referral" rel="noopener">GeckoTerminal</a>.</p>
         <p>Built for the Long Tail hackathon, Analytics, Data &amp; Media track. Made by Gecko.</p>
       </div>
+      <p class="wordmark" aria-hidden="true">saver's dollar</p>
     </footer>
 
     <script>
@@ -297,7 +512,7 @@
           const foot = el("footer");
           const copy = el("button", { type: "button" }, "Copy embed code");
           copy.addEventListener("click", async () => {
-            const code = `<img src="${location.origin}/api/card?c=${c.code}&y=${YEARS}" alt="${c.country}: the saver's dollar" width="600">`;
+            const code = `<img src="${location.origin}/api/card?c=${c.code}&y=${YEARS}" alt="${c.country}: the saver's dollar" width="600">\n<p>Price data provided by <a href="https://www.coingecko.com/?utm_source=saversdollar&utm_medium=referral">CoinGecko</a></p>`;
             try { await navigator.clipboard.writeText(code); copy.textContent = "Copied"; } catch { copy.textContent = "Select the code in the Data section"; }
             setTimeout(() => (copy.textContent = "Copy embed code"), 1800);
           });
@@ -312,6 +527,11 @@
         box.textContent = "";
         const stat = (n, text) => { const d = el("div", { class: "stat" }); d.append(el("div", { class: "n" }, n), el("p", {}, text)); box.append(d); };
         const p = DATA.peg, s = DATA.solana;
+        if (p) {
+          const inside = p.days - p.days_more_than_half_cent_from_1;
+          $("pegbig").textContent = ((inside / p.days) * 100).toFixed(2) + "%";
+          $("pegbigtext").textContent = `of the last ${p.days} days, one USDC closed within half a cent of $1 (${inside} of ${p.days}).`;
+        } else { $("pegbig").textContent = "—"; $("pegbigtext").textContent = "USDC's price history could not be read."; }
         if (p) {
           stat("$" + fmt(p.low, 4) + " to $" + fmt(p.high, 4), `The lowest and highest daily price of one USDC in the last ${p.days} days.`);
           stat(String(p.days_more_than_half_cent_from_1), "Days in that period when it closed more than half a cent away from $1.");
@@ -371,9 +591,116 @@
         $("notpriced").textContent = data.not_priced.length ? `Not shown: ${data.not_priced.map((c) => c.country).join(" and ")}. CoinGecko does not price digital dollars in their currencies yet, so this page does not guess.` : "";
         const notes = $("notes");
         for (const n of data.notes) notes.append(el("li", {}, n));
-        for (const h of document.querySelectorAll(".host")) h.textContent = location.host;
+        for (const h of document.querySelectorAll(".host")) h.textContent = location.origin;
         pegBlock(); copyBlock(); render();
+        const cc = data.copycats, counted = cc && cc.symbols ? cc.symbols.filter((x) => x.copies_count !== null) : [];
+        const total = counted.reduce((n, x) => n + x.copies_count, 0);
+        $("finaln").textContent = fmt(data.currencies.length) + " currencies";
+        $("finaltext").textContent = `One year of daily CoinGecko prices for each${total ? ", " + fmt(total) + " look-alike dollars counted on Solana" : ""}, and one request to read any of it.`;
+        langs();
       }
+
+      const CODE = {
+        curl: (h) => `curl "${h}/api/country?c=ars"\n\ncurl "${h}/api/ask?q=Is%20USDC%20still%20a%20dollar%3F"`,
+        JavaScript: (h) => `const res = await fetch("${h}/api/country?c=ars");\nconst r = await res.json();\n\nconsole.log(\`1,000 \${r.unit} became \${r.thousand_today} (\${r.change_pct}%)\`);\nconsole.log(r.attribution); // show this credit beside the number`,
+        Python: (h) => `import json, urllib.request\n\nwith urllib.request.urlopen("${h}/api/country?c=ars") as res:\n    r = json.load(res)\n\nprint(r["thousand_today"], r["unit"], r["change_pct"])\nprint(r["attribution"])  # show this credit beside the number`,
+        "MCP": (h) => `# JSON-RPC over HTTP, no session\ncurl -X POST "${h}/api/mcp" \\\n  -H "content-type: application/json" \\\n  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"ask","arguments":{"question":"What did the dollar do in Argentina?"}}}'`,
+      };
+      function langs() {
+        const box = $("langs");
+        const set = (name) => {
+          for (const b of box.children) b.setAttribute("aria-selected", String(b.textContent === name));
+          $("code").textContent = CODE[name](location.origin);
+        };
+        for (const name of Object.keys(CODE)) {
+          const b = el("button", { type: "button", role: "tab" }, name);
+          b.addEventListener("click", () => set(name));
+          box.append(b);
+        }
+        set("curl");
+      }
+
+      // The box in the hero calls the public API, the same way any other site would.
+      const TABS = [
+        { id: "ask", label: "Ask", verb: "ASK", value: "", hint: "What did the dollar do in Argentina?", chips: ["What did the dollar do in Argentina?", "Is USDC still a dollar?", "Are there fake USDC tokens on Solana?", "Where did the dollar gain the most?"] },
+        { id: "country", label: "Country", verb: "GET", value: "/api/country?c=ars", chips: ["/api/country?c=try", "/api/country?c=ngn", "/api/country?c=brl", "/api/country"] },
+        { id: "dollar", label: "Dollar", verb: "GET", value: "/api/dollar", chips: [] },
+        { id: "lookalikes", label: "Look-alikes", verb: "GET", value: "/api/lookalikes?symbol=USDC", chips: ["/api/lookalikes?symbol=USDT", "/api/lookalikes"] },
+        { id: "card", label: "Card", verb: "GET", value: "/api/card?c=ars", chips: ["/api/card?c=ngn", "/api/card?c=try"] },
+      ];
+      let TAB = TABS[0];
+
+      function show(path, status, ms, type, body) {
+        const box = $("result");
+        box.textContent = "";
+        box.classList.remove("hidden");
+        let json = null;
+        if (type.includes("json")) { try { json = JSON.parse(body); } catch { json = null; } }
+        if (json && json.answer) box.append(el("p", { class: "answer" }, json.answer));
+        if (json && json.error) box.append(el("p", { class: "answer" }, json.error));
+        const meta = el("div", { class: "meta" });
+        meta.append(el("code", {}, "GET " + path), el("span", {}, `${status} · ${ms} ms`), el("a", { href: path, target: "_blank", rel: "noopener" }, "Open"));
+        if (json && json.endpoint) meta.append(el("a", { href: json.endpoint, target: "_blank", rel: "noopener" }, "The data alone: " + json.endpoint));
+        box.append(meta);
+        if (type.includes("svg")) {
+          box.append(el("img", { src: path, alt: "A country card drawn by the API", width: "1200", height: "630" }));
+        } else {
+          const text = json ? JSON.stringify(json, null, 2) : String(body);
+          box.append(el("pre", { tabindex: "0" }, text.length > 6000 ? text.slice(0, 6000) + "\n… cut here. Open the link for all of it." : text));
+        }
+        if (json && (json.kind === "country" || json.kind === "countries" || TAB.id === "country" || TAB.id === "dollar" || TAB.id === "ask")) {
+          const c = document.querySelector(".hero .credit").cloneNode(true);
+          c.className = "credit";
+          box.append(c);
+        }
+      }
+
+      async function run() {
+        const raw = $("q").value.trim() || (TAB.id === "ask" ? TAB.hint : TAB.value);
+        const path = TAB.id === "ask" ? "/api/ask?q=" + encodeURIComponent(raw) : raw;
+        if (!path.startsWith("/api/")) { show(path, "not sent", 0, "text/plain", "A path here starts with /api/."); return; }
+        const t0 = performance.now();
+        try {
+          const res = await fetch(path);
+          const type = res.headers.get("content-type") || "";
+          show(path, res.status, Math.round(performance.now() - t0), type, await res.text());
+        } catch {
+          show(path, "no answer", Math.round(performance.now() - t0), "text/plain", "The API could not be reached.");
+        }
+      }
+
+      function pick(tab, go) {
+        TAB = tab;
+        for (const b of $("tabs").children) b.setAttribute("aria-selected", String(b.dataset.id === tab.id));
+        $("verb").textContent = tab.verb;
+        $("q").value = tab.value;
+        $("q").placeholder = tab.hint || tab.value;
+        const chips = $("chips");
+        chips.textContent = "";
+        for (const text of tab.chips) {
+          const b = el("button", { type: "button" }, text);
+          b.addEventListener("click", () => { $("q").value = text; run(); });
+          chips.append(b);
+        }
+        if (go) run();
+      }
+
+      for (const t of TABS) {
+        const b = el("button", { type: "button", role: "tab", "data-id": t.id }, t.label);
+        b.addEventListener("click", () => pick(t, t.id !== "ask"));
+        $("tabs").append(b);
+      }
+      $("askform").addEventListener("submit", (ev) => { ev.preventDefault(); run(); });
+      $("cta-ask").addEventListener("click", () => { pick(TABS[0], false); $("q").focus(); });
+      for (const b of document.querySelectorAll("[data-try]")) {
+        b.addEventListener("click", () => {
+          const t = TABS.find((x) => x.id === b.dataset.try);
+          pick(t, t.id !== "ask");
+          if (t.id === "ask") run();
+          document.querySelector(".ask").scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      }
+      pick(TABS[0], false);
 
       (async () => {
         for (const url of ["/api/data", "/data/latest.json"]) {
@@ -381,6 +708,7 @@
             const res = await fetch(url);
             if (!res.ok) continue;
             start(await res.json());
+            run();
             return;
           } catch { /* try the next source */ }
         }
