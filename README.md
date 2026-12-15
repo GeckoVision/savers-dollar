@@ -162,7 +162,7 @@ Everything in this repository was written on 15 December 2026.
 - `/api/ask` matches keywords in English. It does not understand a question outside its three subjects, and says so.
 - The look-alike count reads at most 10 pages of search results per name, so three of the five counts are floors. Reported pool value is not liquidity.
 - Prices are market prices as CoinGecko reports them. Where a country has an official and a parallel exchange rate, this is the rate CoinGecko's sources traded at.
-- The assistant server is checked with direct JSON-RPC calls and tests. It has not been tried inside each assistant app.
+- The assistant server is checked with tests, direct JSON-RPC calls and the official MCP inspector client. It has not been tried inside each assistant app.
 
 ## License
 
