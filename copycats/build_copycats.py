@@ -89,7 +89,8 @@ def symbol_entry(symbol, real_mint):
     real = {"mint": real_mint, "name": (cg or {}).get("name"), "coingecko_id": (cg or {}).get("id")}
     if pages_read == 0:
         return {"symbol": symbol, "real": real, "copies_count": None, "copies_with_liquidity_over_1000_usd": None,
-                "copy_liquidity_usd_total": None, "top_copies": [], "pages_read": 0, "search_page_limit_reached": False, "_sources": sources}
+                "copy_liquidity_usd_total": None, "copies_with_reported_pool_value_over_1000_usd": None,
+                "copy_reported_pool_value_usd_total": None, "top_copies": [], "pages_read": 0, "search_page_limit_reached": False, "_sources": sources}
     rows = list(copies.values())
     known = [c["liquidity_usd"] for c in rows if c["liquidity_usd"] is not None]
     top = sorted(rows, key=lambda c: -(c["liquidity_usd"] or 0))[:5]
@@ -97,9 +98,13 @@ def symbol_entry(symbol, real_mint):
         "symbol": symbol,
         "real": real,
         "copies_count": len(rows),
-        "copies_with_liquidity_over_1000_usd": sum(1 for v in known if v > 1000),
-        "copy_liquidity_usd_total": round(sum(known), 2) if known else (0.0 if not rows else None),
-        "top_copies": [{"mint": c["mint"], "name": c["name"], "liquidity_usd": None if c["liquidity_usd"] is None else round(c["liquidity_usd"], 2), "pool_created_at": c["pool_created_at"]} for c in top],
+        # Real liquidity cannot be worked out from the search: a pool's reserve_in_usd prices the copy
+        # itself at the pool's own price, so a pool of worthless copies can report billions. Null, not a guess.
+        "copies_with_liquidity_over_1000_usd": None,
+        "copy_liquidity_usd_total": None,
+        "copies_with_reported_pool_value_over_1000_usd": sum(1 for v in known if v > 1000),
+        "copy_reported_pool_value_usd_total": round(sum(known), 2) if known else (0.0 if not rows else None),
+        "top_copies": [{"mint": c["mint"], "name": c["name"], "liquidity_usd": None, "reported_pool_value_usd": None if c["liquidity_usd"] is None else round(c["liquidity_usd"], 2), "pool_created_at": c["pool_created_at"]} for c in top],
         "pages_read": pages_read,
         "search_page_limit_reached": hit_page_limit,
         "_sources": sources,
@@ -108,13 +113,16 @@ def symbol_entry(symbol, real_mint):
 METHOD = (
     "For each symbol we ask CoinGecko's onchain (GeckoTerminal) pool search for that word on Solana and read every "
     "page the public search serves (20 pools a page, at most 10 pages). A copy is a token in one of those pools whose "
-    "symbol is exactly the stablecoin's symbol but whose mint address is not the real one. Its liquidity is the sum of "
-    "reserve_in_usd over the pools we saw it in; the date is its oldest pool we saw. The real mint is the issuer's "
+    "symbol is exactly the stablecoin's symbol but whose mint address is not the real one. Its reported pool value is the "
+    "sum of reserve_in_usd over the pools we saw it in; the date is its oldest pool we saw. Reported pool value is NOT "
+    "money a saver could take out: the pool prices the copy at its own price, so a pool holding billions of worthless "
+    "copies reports billions of dollars. Real liquidity cannot be worked out from this source, so the liquidity fields "
+    "are null and the reported value is given under its own name. The real mint is the issuer's "
     "published address, and its name and CoinGecko id come from CoinGecko's contract lookup. What this cannot see: "
     "tokens that have no trading pool, pools beyond the search's page limit (when search_page_limit_reached is true the "
     "count is a floor, not a total), look-alike symbols that are not an exact match (USDC.e, USDCet, USD Coin spelled "
     "differently), and a pool's liquidity when the source gives none (then it is null and left out of sums). "
-    "Reported liquidity in a copy's pool can itself be fake. A copy is not proof of fraud; it is a token a saver could "
+    "A copy is not proof of fraud; it is a token a saver could "
     "mistake for the real one."
 )
 

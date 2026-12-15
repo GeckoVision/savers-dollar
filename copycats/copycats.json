@@ -1,0 +1,541 @@
+{
+  "built_at": "2026-12-15T17:25:57Z",
+  "network": "solana",
+  "symbols": [
+    {
+      "symbol": "USDC",
+      "real": {
+        "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "name": "USDC",
+        "coingecko_id": "usd-coin"
+      },
+      "copies_count": 4,
+      "copies_with_liquidity_over_1000_usd": null,
+      "copy_liquidity_usd_total": null,
+      "copies_with_reported_pool_value_over_1000_usd": 4,
+      "copy_reported_pool_value_usd_total": 7611224593.91,
+      "top_copies": [
+        {
+          "mint": "TaMChY1b7Be9McHbp9uCePp8QDDGhrsCK1tAMLEnx98",
+          "name": "USD Coin",
+          "liquidity_usd": null,
+          "reported_pool_value_usd": 5704366345.6,
+          "pool_created_at": "2026-03-13T23:56:58Z"
+        },
+        {
+          "mint": "8r5mco9UCh6Ub8dZQSvbPSmRiD6KRTcCR3ofYQeMKfxF",
+          "name": "USD Coin",
+          "liquidity_usd": null,
+          "reported_pool_value_usd": 969829968.02,
+          "pool_created_at": "2026-03-12T17:03:30Z"
+        },
+        {
+          "mint": "GcKKF1nKR6gCXUdBjm5Aw8UUaD9R13DRtDtEBfZREZfJ",
+          "name": "USD Coin",
+          "liquidity_usd": null,
+          "reported_pool_value_usd": 935032269.5,
+          "pool_created_at": "2026-03-07T11:38:20Z"
+        },
+        {
+          "mint": "5vJmAfBjsS6wEHcgQGNm69P3fbyPmUU1dVfE5j1rraVZ",
+          "name": "USD Coin",
+          "liquidity_usd": null,
+          "reported_pool_value_usd": 1996010.79,
+          "pool_created_at": "2026-03-29T11:32:43Z"
+        }
+      ],
+      "pages_read": 10,
+      "search_page_limit_reached": true,
+      "_sources": [
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDC&network=solana&include=base_token,quote_token&page=1",
+          "read_at": "2026-12-15T17:13:01Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDC&network=solana&include=base_token,quote_token&page=2",
+          "read_at": "2026-12-15T17:13:05Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDC&network=solana&include=base_token,quote_token&page=3",
+          "read_at": "2026-12-15T17:13:09Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDC&network=solana&include=base_token,quote_token&page=4",
+          "read_at": "2026-12-15T17:13:13Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDC&network=solana&include=base_token,quote_token&page=5",
+          "read_at": "2026-12-15T17:13:17Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDC&network=solana&include=base_token,quote_token&page=6",
+          "read_at": "2026-12-15T17:14:27Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDC&network=solana&include=base_token,quote_token&page=7",
+          "read_at": "2026-12-15T17:14:32Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDC&network=solana&include=base_token,quote_token&page=8",
+          "read_at": "2026-12-15T17:14:37Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDC&network=solana&include=base_token,quote_token&page=9",
+          "read_at": "2026-12-15T17:14:41Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDC&network=solana&include=base_token,quote_token&page=10",
+          "read_at": "2026-12-15T17:15:18Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.coingecko.com/api/v3/coins/solana/contract/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "read_at": "2026-12-15T17:15:21Z",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "symbol": "USDT",
+      "real": {
+        "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+        "name": "Tether",
+        "coingecko_id": "tether"
+      },
+      "copies_count": 10,
+      "copies_with_liquidity_over_1000_usd": null,
+      "copy_liquidity_usd_total": null,
+      "copies_with_reported_pool_value_over_1000_usd": 9,
+      "copy_reported_pool_value_usd_total": 2275924130.65,
+      "top_copies": [
+        {
+          "mint": "2NyvfcjP3Hg2qzVdkP1aB3y1EocYPeZvB8FKjAkwvyow",
+          "name": "Tether",
+          "liquidity_usd": null,
+          "reported_pool_value_usd": 1206662830.42,
+          "pool_created_at": "2026-01-29T18:09:44Z"
+        },
+        {
+          "mint": "TsXirBSUhpKTA8uB9QCQKjakZgLW5BQGtty9f2jfTM8",
+          "name": "Tether",
+          "liquidity_usd": null,
+          "reported_pool_value_usd": 1069141468.34,
+          "pool_created_at": "2026-03-13T23:32:45Z"
+        },
+        {
+          "mint": "HBiHPHC6JFCE3cfCrERiFnJUVTzGErhZm9RmsTtzDJUb",
+          "name": "Tether USD",
+          "liquidity_usd": null,
+          "reported_pool_value_usd": 92762.67,
+          "pool_created_at": "2025-10-11T08:07:54Z"
+        },
+        {
+          "mint": "92bHFEGiGzzrHtNyxZxgEiYnEqMkgP5ySFBTmMHipump",
+          "name": "USDT",
+          "liquidity_usd": null,
+          "reported_pool_value_usd": 12929.5,
+          "pool_created_at": "2026-12-15T00:38:20Z"
+        },
+        {
+          "mint": "GN6cMvk5NNKJA4Xvf12KWMQahbeAir5NCPnZeKhkpump",
+          "name": "USDT",
+          "liquidity_usd": null,
+          "reported_pool_value_usd": 4618.87,
+          "pool_created_at": "2026-12-15T00:37:09Z"
+        }
+      ],
+      "pages_read": 10,
+      "search_page_limit_reached": true,
+      "_sources": [
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDT&network=solana&include=base_token,quote_token&page=1",
+          "read_at": "2026-12-15T17:15:24Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDT&network=solana&include=base_token,quote_token&page=2",
+          "read_at": "2026-12-15T17:15:29Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDT&network=solana&include=base_token,quote_token&page=3",
+          "read_at": "2026-12-15T17:16:06Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDT&network=solana&include=base_token,quote_token&page=4",
+          "read_at": "2026-12-15T17:16:09Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDT&network=solana&include=base_token,quote_token&page=5",
+          "read_at": "2026-12-15T17:16:13Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDT&network=solana&include=base_token,quote_token&page=6",
+          "read_at": "2026-12-15T17:16:49Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDT&network=solana&include=base_token,quote_token&page=7",
+          "read_at": "2026-12-15T17:16:52Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDT&network=solana&include=base_token,quote_token&page=8",
+          "read_at": "2026-12-15T17:17:29Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDT&network=solana&include=base_token,quote_token&page=9",
+          "read_at": "2026-12-15T17:17:32Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDT&network=solana&include=base_token,quote_token&page=10",
+          "read_at": "2026-12-15T17:18:09Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.coingecko.com/api/v3/coins/solana/contract/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+          "read_at": "2026-12-15T17:18:12Z",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "symbol": "PYUSD",
+      "real": {
+        "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+        "name": "PayPal USD",
+        "coingecko_id": "paypal-usd"
+      },
+      "copies_count": 31,
+      "copies_with_liquidity_over_1000_usd": null,
+      "copy_liquidity_usd_total": null,
+      "copies_with_reported_pool_value_over_1000_usd": 12,
+      "copy_reported_pool_value_usd_total": 3795616584.54,
+      "top_copies": [
+        {
+          "mint": "9SuoKpshLWiuDj1rgnLvMJGtPi1TrD4CYgRQgCpTuxF5",
+          "name": "PayPal USD",
+          "liquidity_usd": null,
+          "reported_pool_value_usd": 2782612935.14,
+          "pool_created_at": "2026-08-30T15:41:52Z"
+        },
+        {
+          "mint": "8tVephAi6Y3w4QbN2aXhBGWNo5c5sZNaHFBYrQ7W8RAw",
+          "name": "PayPal USD",
+          "liquidity_usd": null,
+          "reported_pool_value_usd": 1003600471.16,
+          "pool_created_at": "2026-10-26T19:06:09Z"
+        },
+        {
+          "mint": "6YF2qK1ALzH9tuxmpohc8jXa7iU8e3XPJtUGeeipniwm",
+          "name": "PayPal USD",
+          "liquidity_usd": null,
+          "reported_pool_value_usd": 4997252.37,
+          "pool_created_at": "2026-09-21T10:53:13Z"
+        },
+        {
+          "mint": "7gZnpmL72hvjp6WUde8viTKVbMAhMsSHsqxh95JBsLpq",
+          "name": "PayPal USD",
+          "liquidity_usd": null,
+          "reported_pool_value_usd": 4070148.46,
+          "pool_created_at": "2026-08-14T23:25:31Z"
+        },
+        {
+          "mint": "DuXfm3HPvY5i2VP4nujH5HYRE28EVwwuPm8D63Ahzwya",
+          "name": "PayPal USD",
+          "liquidity_usd": null,
+          "reported_pool_value_usd": 320534.06,
+          "pool_created_at": "2026-06-03T12:48:26Z"
+        }
+      ],
+      "pages_read": 8,
+      "search_page_limit_reached": false,
+      "_sources": [
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=PYUSD&network=solana&include=base_token,quote_token&page=1",
+          "read_at": "2026-12-15T17:18:15Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=PYUSD&network=solana&include=base_token,quote_token&page=2",
+          "read_at": "2026-12-15T17:18:20Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=PYUSD&network=solana&include=base_token,quote_token&page=3",
+          "read_at": "2026-12-15T17:18:55Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=PYUSD&network=solana&include=base_token,quote_token&page=4",
+          "read_at": "2026-12-15T17:18:58Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=PYUSD&network=solana&include=base_token,quote_token&page=5",
+          "read_at": "2026-12-15T17:19:33Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=PYUSD&network=solana&include=base_token,quote_token&page=6",
+          "read_at": "2026-12-15T17:19:37Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=PYUSD&network=solana&include=base_token,quote_token&page=7",
+          "read_at": "2026-12-15T17:19:40Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=PYUSD&network=solana&include=base_token,quote_token&page=8",
+          "read_at": "2026-12-15T17:19:43Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=PYUSD&network=solana&include=base_token,quote_token&page=9",
+          "read_at": "2026-12-15T17:20:18Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.coingecko.com/api/v3/coins/solana/contract/2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+          "read_at": "2026-12-15T17:20:21Z",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "symbol": "USDS",
+      "real": {
+        "mint": "USDSwr9ApdHk5bvJKMjzff41FfuX8bSxdKcR81vTwcA",
+        "name": "USDS",
+        "coingecko_id": "usds"
+      },
+      "copies_count": 57,
+      "copies_with_liquidity_over_1000_usd": null,
+      "copy_liquidity_usd_total": null,
+      "copies_with_reported_pool_value_over_1000_usd": 22,
+      "copy_reported_pool_value_usd_total": 63813.66,
+      "top_copies": [
+        {
+          "mint": "Bg93f2hqAGSPPFoReUtu2PGbdHvd9GH9x8SDiUSobonk",
+          "name": "Tiktok USDS",
+          "liquidity_usd": null,
+          "reported_pool_value_usd": 5473.79,
+          "pool_created_at": "2026-01-23T15:57:35Z"
+        },
+        {
+          "mint": "2CMqLJFKwKJtfm1DNQPxLEYNK1UFmhu3LNHk3pAzpump",
+          "name": "U.S DOGE",
+          "liquidity_usd": null,
+          "reported_pool_value_usd": 5059.07,
+          "pool_created_at": "2026-10-13T01:04:51Z"
+        },
+        {
+          "mint": "4FbMp648diMTt2GxZUZznEbb6fvf4nUHWmYfM1X2pump",
+          "name": "United States Doge Service",
+          "liquidity_usd": null,
+          "reported_pool_value_usd": 4940.39,
+          "pool_created_at": "2025-01-21T01:56:10Z"
+        },
+        {
+          "mint": "FPCpGa91EhWhSNNhCP7Z2vv413RAPaD6XVmbkapcwXPG",
+          "name": "Staplecoin",
+          "liquidity_usd": null,
+          "reported_pool_value_usd": 4540.14,
+          "pool_created_at": "2025-08-12T03:40:08Z"
+        },
+        {
+          "mint": "4vbDzXXXaQjpt5N6pZa7xS582oWXYg64FV6xUEAbpump",
+          "name": "The Hero Coin",
+          "liquidity_usd": null,
+          "reported_pool_value_usd": 3585.06,
+          "pool_created_at": "2026-11-22T03:39:03Z"
+        }
+      ],
+      "pages_read": 9,
+      "search_page_limit_reached": false,
+      "_sources": [
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDS&network=solana&include=base_token,quote_token&page=1",
+          "read_at": "2026-12-15T17:20:25Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDS&network=solana&include=base_token,quote_token&page=2",
+          "read_at": "2026-12-15T17:20:28Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDS&network=solana&include=base_token,quote_token&page=3",
+          "read_at": "2026-12-15T17:21:05Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDS&network=solana&include=base_token,quote_token&page=4",
+          "read_at": "2026-12-15T17:21:08Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDS&network=solana&include=base_token,quote_token&page=5",
+          "read_at": "2026-12-15T17:21:11Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDS&network=solana&include=base_token,quote_token&page=6",
+          "read_at": "2026-12-15T17:21:46Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDS&network=solana&include=base_token,quote_token&page=7",
+          "read_at": "2026-12-15T17:21:50Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDS&network=solana&include=base_token,quote_token&page=8",
+          "read_at": "2026-12-15T17:22:26Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDS&network=solana&include=base_token,quote_token&page=9",
+          "read_at": "2026-12-15T17:22:29Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDS&network=solana&include=base_token,quote_token&page=10",
+          "read_at": "2026-12-15T17:22:31Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.coingecko.com/api/v3/coins/solana/contract/USDSwr9ApdHk5bvJKMjzff41FfuX8bSxdKcR81vTwcA",
+          "read_at": "2026-12-15T17:22:34Z",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "symbol": "USDG",
+      "real": {
+        "mint": "2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH",
+        "name": "Global Dollar",
+        "coingecko_id": "global-dollar"
+      },
+      "copies_count": 64,
+      "copies_with_liquidity_over_1000_usd": null,
+      "copy_liquidity_usd_total": null,
+      "copies_with_reported_pool_value_over_1000_usd": 24,
+      "copy_reported_pool_value_usd_total": 8182149350.31,
+      "top_copies": [
+        {
+          "mint": "G1eXVxDt1sSp9aFt3WiKFwTxxYJ3ABkuSU2Cm5qFv7xd",
+          "name": "USD Coin",
+          "liquidity_usd": null,
+          "reported_pool_value_usd": 3951946425.85,
+          "pool_created_at": "2026-07-26T07:34:52Z"
+        },
+        {
+          "mint": "CP7QmFuZEzCuygHQQxMkmvKzxnkQS7sSvRdbhoGudBmH",
+          "name": "Global Dollar",
+          "liquidity_usd": null,
+          "reported_pool_value_usd": 3900300836.68,
+          "pool_created_at": "2026-09-09T10:12:43Z"
+        },
+        {
+          "mint": "EAA5wDE162uYEMLGyrZX3KXDm2aSrjLemK1p57GhUSDG",
+          "name": "GlobalUSDG",
+          "liquidity_usd": null,
+          "reported_pool_value_usd": 190378825.34,
+          "pool_created_at": "2026-12-11T07:25:19Z"
+        },
+        {
+          "mint": "GNQaxtMmoJiQyPjVRskb1bFjGv9X3mih81piwXeLUSDG",
+          "name": "GlobalUSDG",
+          "liquidity_usd": null,
+          "reported_pool_value_usd": 95309930.77,
+          "pool_created_at": "2026-11-20T15:40:38Z"
+        },
+        {
+          "mint": "BAkfuxp8xMRw6RyuEwqoTeUn7Q3ox58beSYK176gdi84",
+          "name": "Global Dollar",
+          "liquidity_usd": null,
+          "reported_pool_value_usd": 39147694.3,
+          "pool_created_at": "2026-10-22T06:48:37Z"
+        }
+      ],
+      "pages_read": 10,
+      "search_page_limit_reached": true,
+      "_sources": [
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDG&network=solana&include=base_token,quote_token&page=1",
+          "read_at": "2026-12-15T17:23:10Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDG&network=solana&include=base_token,quote_token&page=2",
+          "read_at": "2026-12-15T17:23:14Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDG&network=solana&include=base_token,quote_token&page=3",
+          "read_at": "2026-12-15T17:23:18Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDG&network=solana&include=base_token,quote_token&page=4",
+          "read_at": "2026-12-15T17:23:54Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDG&network=solana&include=base_token,quote_token&page=5",
+          "read_at": "2026-12-15T17:23:59Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDG&network=solana&include=base_token,quote_token&page=6",
+          "read_at": "2026-12-15T17:24:35Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDG&network=solana&include=base_token,quote_token&page=7",
+          "read_at": "2026-12-15T17:24:39Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDG&network=solana&include=base_token,quote_token&page=8",
+          "read_at": "2026-12-15T17:24:43Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDG&network=solana&include=base_token,quote_token&page=9",
+          "read_at": "2026-12-15T17:25:19Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDG&network=solana&include=base_token,quote_token&page=10",
+          "read_at": "2026-12-15T17:25:55Z",
+          "status": 200
+        },
+        {
+          "url": "https://api.coingecko.com/api/v3/coins/solana/contract/2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH",
+          "read_at": "2026-12-15T17:25:57Z",
+          "status": 200
+        }
+      ]
+    }
+  ],
+  "method": "For each symbol we ask CoinGecko's onchain (GeckoTerminal) pool search for that word on Solana and read every page the public search serves (20 pools a page, at most 10 pages). A copy is a token in one of those pools whose symbol is exactly the stablecoin's symbol but whose mint address is not the real one. Its reported pool value is the sum of reserve_in_usd over the pools we saw it in; the date is its oldest pool we saw. Reported pool value is NOT money a saver could take out: the pool prices the copy at its own price, so a pool holding billions of worthless copies reports billions of dollars. Real liquidity cannot be worked out from this source, so the liquidity fields are null and the reported value is given under its own name. The real mint is the issuer's published address, and its name and CoinGecko id come from CoinGecko's contract lookup. What this cannot see: tokens that have no trading pool, pools beyond the search's page limit (when search_page_limit_reached is true the count is a floor, not a total), look-alike symbols that are not an exact match (USDC.e, USDCet, USD Coin spelled differently), and a pool's liquidity when the source gives none (then it is null and left out of sums). A copy is not proof of fraud; it is a token a saver could mistake for the real one.",
+  "attribution": "Price data provided by CoinGecko"
+}

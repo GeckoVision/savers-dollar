@@ -22,8 +22,10 @@ Built for the Long Tail hackathon, **Analytics, Data & Media** track.
    high. Each card is also a picture you can embed, and it stays current.
 3. **Is the digital dollar still a dollar?** USDC's lowest and highest daily price in a year, the
    days it closed more than half a cent from $1, and what it trades at on Solana now.
-4. **Copycat dollars on Solana.** How many tokens trade under the same name as a real digital
-   dollar, and how many of them hold real money in pools.
+4. **Look-alike dollars on Solana.** 166 tokens trade under the exact name of USDC, USDT, PYUSD,
+   USDS or USDG without being it (read 15 Dec 2026; three of the five counts are floors). One calls
+   itself "USD Coin" and its pools claim $5.7 billion. The page explains why that number is not
+   real money, and gives the one address that is the real dollar.
 
 ## Who it is for
 
@@ -41,7 +43,8 @@ CoinGecko data is the whole product. Nothing on the page comes from anywhere els
 | `/coins/usd-coin/market_chart?vs_currency=usd&days=365&interval=daily` | Did the digital dollar stay a dollar: the lowest and highest daily price, and the days more than half a cent from $1. |
 | `/simple/supported_vs_currencies` | Checked while building: bolivianos and guaraníes are not on the list, so Bolivia and Paraguay are named as "not priced" and never guessed. |
 | Onchain (GeckoTerminal) `/networks/solana/tokens/<USDC mint>` | USDC's price and 24 hour volume on Solana. |
-| Onchain (GeckoTerminal) search and pools on `solana` | The copycat count: tokens under the same name as a real digital dollar, and the money in their pools (`copycats/`). |
+| Onchain (GeckoTerminal) `/search/pools?query=<symbol>&network=solana` | The look-alike count: tokens whose symbol is exactly a real digital dollar's but whose mint is not (`copycats/`). |
+| `/coins/solana/contract/<mint>` | Confirms each real mint's name and CoinGecko id. |
 
 Attribution follows CoinGecko's guide: "Price data provided by CoinGecko" on the page, on every
 card and in the data file.
@@ -53,7 +56,7 @@ The page reads Solana onchain data, through CoinGecko's onchain API:
 - **USDC on Solana**, by its mint `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`: the price it
   trades at across Solana pools, and the 24 hour volume.
 - **Copycat dollars on Solana**: tokens on the Solana network that carry the name of a real digital
-  dollar, with their mint addresses and the liquidity in their Solana pools. The mint address is
+  dollar, with their mint addresses and what their Solana pools report. The mint address is
   what tells a real dollar from a copy, and the page says so.
 
 There is no wallet and no transaction: this is a reading product.

@@ -147,10 +147,10 @@
           <h2>Is the digital dollar still a dollar?</h2>
           <p class="lede">A saver holds USDC, not paper. Two checks: its price in US dollars over the last year, and what it trades at on Solana right now.</p>
           <div class="stats" id="peg"></div>
-          <h3 style="margin-top: 28px; font-size: 1.25rem">Copycat dollars on Solana</h3>
+          <h3 style="margin-top: 28px; font-size: 1.25rem">Look-alike dollars on Solana</h3>
           <p class="lede" id="copylede">Tokens that trade under the same name as a real digital dollar. A wallet that shows only the name cannot tell them apart; the address can.</p>
           <div class="scroll"><table id="copies"></table></div>
-          <p class="note" id="copymethod"></p>
+          <details class="note"><summary>How this is counted, and what it cannot see</summary><p id="copymethod"></p></details>
         </div>
       </section>
 
@@ -325,16 +325,27 @@
         table.textContent = "";
         if (!cc || !cc.symbols || !cc.symbols.length) {
           table.parentElement.classList.add("hidden");
-          $("copymethod").textContent = "The copycat count is being built and is not in this version of the data yet.";
+          $("copymethod").textContent = "The look-alike count could not be read.";
           return;
         }
+        const counted = cc.symbols.filter((s) => s.copies_count !== null);
+        const total = counted.reduce((n, s) => n + s.copies_count, 0);
+        const floor = counted.some((s) => s.search_page_limit_reached);
+        let biggest = null;
+        for (const s of cc.symbols) for (const t of s.top_copies || []) if (t.reported_pool_value_usd !== null && (!biggest || t.reported_pool_value_usd > biggest.reported_pool_value_usd)) biggest = t;
+        let lede = `${floor ? "At least " : ""}${fmt(total)} tokens on Solana trade under the exact name of a real digital dollar without being it.`;
+        if (biggest && biggest.reported_pool_value_usd >= 1e9) lede += ` One calls itself "${biggest.name}" and its pools claim $${(biggest.reported_pool_value_usd / 1e9).toFixed(1)} billion: a pool prices a copy at its own made-up price, so that number is not money anyone can take out.`;
+        lede += " A wallet that shows only the name cannot tell them apart; the address can.";
+        $("copylede").textContent = lede;
         const head = el("tr");
-        for (const [t, cls] of [["Name on the token", ""], ["The real one", ""], ["Other tokens with the name", "num"], ["With more than $1,000 in pools", "num"]]) head.append(el("th", cls ? { class: cls, scope: "col" } : { scope: "col" }, t));
+        for (const [t, cls] of [["Name on the token", ""], ["Address of the real one", ""], ["Look-alikes found", "num"], ["In pools that report over $1,000", "num"]]) head.append(el("th", cls ? { class: cls, scope: "col" } : { scope: "col" }, t));
         table.append(head);
+        const cell = (v, least) => (v === null || v === undefined ? "could not be read" : (least ? "at least " : "") + fmt(v));
         for (const s of cc.symbols) {
           const tr = el("tr");
-          const mint = s.real && s.real.mint ? s.real.mint.slice(0, 4) + "…" + s.real.mint.slice(-4) : "could not be read";
-          tr.append(el("td", {}, s.symbol), el("td", {}, mint), el("td", { class: "num" }, s.copies_count === null ? "could not be read" : fmt(s.copies_count)), el("td", { class: "num" }, s.copies_with_liquidity_over_1000_usd === null ? "could not be read" : fmt(s.copies_with_liquidity_over_1000_usd)));
+          const td = el("td");
+          td.append(el("code", {}, s.real && s.real.mint ? s.real.mint : "could not be read"));
+          tr.append(el("td", {}, s.symbol + (s.real && s.real.name && s.real.name !== s.symbol ? " (" + s.real.name + ")" : "")), td, el("td", { class: "num" }, cell(s.copies_count, s.search_page_limit_reached)), el("td", { class: "num" }, cell(s.copies_with_reported_pool_value_over_1000_usd, s.search_page_limit_reached)));
           table.append(tr);
         }
         $("copymethod").textContent = cc.method || "";
