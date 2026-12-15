@@ -1,0 +1,8 @@
+node_modules
+.env
+.env.*
+!.env.example
+.vercel
+_check.html
+copycats/__pycache__
+.env*

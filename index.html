@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Saver's Dollar</title>
+    <meta name="description" content="What local money kept against digital dollars, country by country, with every number traced to CoinGecko data. Open data and cards you can embed." />
+    <meta property="og:title" content="The Saver's Dollar" />
+    <meta property="og:description" content="What local money kept against digital dollars, country by country. Open data, every number sourced." />
+    <meta property="og:image" content="/api/card?c=ars" />
+    <style>
+      :root {
+        --bg: #fbfaf7;
+        --panel: #ffffff;
+        --ink: #14171a;
+        --muted: #5c6166;
+        --rule: #e4e1d8;
+        --up: #0b6b4f;
+        --up-soft: #dff1ea;
+        --down: #b4472e;
+        --down-soft: #f7e3dc;
+        --link: #0a4f8a;
+        --display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        --body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #121416;
+          --panel: #1a1d20;
+          --ink: #eef0f1;
+          --muted: #a3a9ae;
+          --rule: #2c3136;
+          --up: #4cc39c;
+          --up-soft: #17382f;
+          --down: #ef8a6f;
+          --down-soft: #40241c;
+          --link: #7db9ee;
+          color-scheme: dark;
+        }
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); }
+      .wrap { max-width: 1040px; margin: 0 auto; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); }
+      a { color: var(--link); }
+      h1, h2, h3 { font-family: var(--display); font-weight: 600; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+      header.top { padding-block: 18px; border-bottom: 1px solid var(--rule); }
+      header.top .wrap { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+      .mark { font-family: var(--display); font-size: 1.125rem; font-weight: 700; }
+      .mark span { color: var(--up); }
+      .top nav { display: flex; gap: 16px; font-size: 0.9375rem; }
+      .hero { padding-block: 44px 28px; }
+      .eyebrow { font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+      .hero h1 { font-size: clamp(2rem, 6.2vw, 3.5rem); line-height: 1.08; margin-top: 10px; max-width: 18ch; }
+      .hero h1 .up { color: var(--up); }
+      .hero h1 .down { color: var(--down); }
+      .hero p { max-width: 60ch; color: var(--muted); font-size: 1.0625rem; margin: 16px 0 0; }
+      .asof { margin-top: 14px; font-size: 0.875rem; color: var(--muted); }
+      section { padding-block: 28px; border-top: 1px solid var(--rule); }
+      section > .wrap > h2 { font-size: clamp(1.375rem, 3.4vw, 1.875rem); }
+      .lede { color: var(--muted); max-width: 64ch; margin: 8px 0 0; }
+      .seg { display: inline-flex; margin-top: 16px; border: 1px solid var(--rule); border-radius: 999px; overflow: hidden; background: var(--panel); }
+      .seg button { font: inherit; font-size: 0.9375rem; padding: 6px 16px; border: 0; background: none; color: var(--muted); cursor: pointer; }
+      .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+      .seg button:disabled { opacity: 0.45; cursor: not-allowed; }
+      /* Ranked bars: the zero line sits at a fixed place, gains grow right, losses left. */
+      .rank { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 10px; }
+      .rank li { display: grid; grid-template-columns: minmax(96px, 150px) 1fr minmax(64px, auto); gap: 12px; align-items: center; }
+      .rank .who { font-weight: 600; }
+      .rank .who small { display: block; font-weight: 400; color: var(--muted); font-size: 0.8125rem; }
+      .track { position: relative; height: 22px; }
+      .track::before { content: ""; position: absolute; left: 25%; top: -3px; bottom: -3px; width: 1px; background: var(--muted); opacity: 0.5; }
+      .bar { position: absolute; top: 3px; bottom: 3px; border-radius: 4px; min-width: 2px; }
+      .bar.up { left: 25%; background: var(--up); border-radius: 0 4px 4px 0; }
+      .bar.down { right: 75%; background: var(--down); border-radius: 4px 0 0 4px; }
+      .rank .val { font-variant-numeric: tabular-nums; font-weight: 700; text-align: right; }
+      .legend { margin-top: 14px; font-size: 0.875rem; color: var(--muted); display: flex; gap: 18px; flex-wrap: wrap; }
+      .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+      .cards { margin-top: 20px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+      .card { background: var(--panel); border: 1px solid var(--rule); border-radius: 14px; padding: 18px; min-width: 0; }
+      .card h3 { font-size: 1.25rem; }
+      .card .say { margin: 8px 0 0; font-size: 1rem; }
+      .card .say b.up { color: var(--up); }
+      .card .say b.down { color: var(--down); }
+      .spark { position: relative; margin-top: 12px; }
+      .spark svg { display: block; width: 100%; height: 90px; overflow: visible; }
+      .tip { position: absolute; top: -6px; transform: translate(-50%, -100%); background: var(--ink); color: var(--bg); font-size: 0.75rem; padding: 3px 8px; border-radius: 6px; white-space: nowrap; pointer-events: none; }
+      .facts { margin: 12px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; font-size: 0.875rem; }
+      .facts span { display: block; color: var(--muted); font-size: 0.75rem; }
+      .facts b { font-variant-numeric: tabular-nums; }
+      .card footer { margin-top: 14px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 0.8125rem; }
+      .card button { font: inherit; font-size: 0.8125rem; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); cursor: pointer; }
+      .stats { margin-top: 18px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+      .stat { background: var(--panel); border: 1px solid var(--rule); border-radius: 14px; padding: 16px; }
+      .stat .n { font-family: var(--display); font-size: 2rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+      .stat p { margin: 6px 0 0; color: var(--muted); font-size: 0.9375rem; }
+      .scroll { overflow-x: auto; margin-top: 16px; }
+      table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 0.9375rem; }
+      th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--rule); }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+      th { font-size: 0.8125rem; color: var(--muted); font-weight: 600; }
+      .note { margin-top: 12px; font-size: 0.875rem; color: var(--muted); max-width: 70ch; }
+      ul.plain { margin: 12px 0 0; padding-left: 1.1rem; max-width: 70ch; }
+      ul.plain li + li { margin-top: 6px; }
+      code { font: 0.875rem ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+      footer.end { padding-block: 26px 40px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.875rem; }
+      .hidden { display: none !important; }
+      @media (max-width: 520px) {
+        .rank li { grid-template-columns: 92px 1fr 58px; gap: 8px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <span class="mark">The Saver's <span>Dollar</span></span>
+        <nav aria-label="Sections">
+          <a href="#countries">Countries</a>
+          <a href="#dollar">The dollar itself</a>
+          <a href="#data">Data</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap hero">
+        <span class="eyebrow">Local money against digital dollars</span>
+        <h1 id="headline">Loading the numbers.</h1>
+        <p>For a saver outside the United States, the question is simple: if I had turned my money into dollars, what would it be worth in my own money today? This page answers it for each country, from CoinGecko's daily prices, and shows where the dollar lost too.</p>
+        <p class="asof" id="asof"></p>
+      </div>
+
+      <section id="countries">
+        <div class="wrap">
+          <h2>1,000 of local money, turned into digital dollars</h2>
+          <p class="lede">The change in the price of one USDC, in each currency. Right of the line the dollar gained; left of it, local money did better.</p>
+          <div class="seg" role="group" aria-label="Period" id="period"></div>
+          <ol class="rank" id="rank"></ol>
+          <p class="legend"><span><i style="background: var(--up)"></i>Dollar gained on local money</span><span><i style="background: var(--down)"></i>Local money gained on the dollar</span></p>
+          <div class="cards" id="cards"></div>
+          <p class="note" id="notpriced"></p>
+        </div>
+      </section>
+
+      <section id="dollar">
+        <div class="wrap">
+          <h2>Is the digital dollar still a dollar?</h2>
+          <p class="lede">A saver holds USDC, not paper. Two checks: its price in US dollars over the last year, and what it trades at on Solana right now.</p>
+          <div class="stats" id="peg"></div>
+          <h3 style="margin-top: 28px; font-size: 1.25rem">Copycat dollars on Solana</h3>
+          <p class="lede" id="copylede">Tokens that trade under the same name as a real digital dollar. A wallet that shows only the name cannot tell them apart; the address can.</p>
+          <div class="scroll"><table id="copies"></table></div>
+          <p class="note" id="copymethod"></p>
+        </div>
+      </section>
+
+      <section id="data">
+        <div class="wrap">
+          <h2>The data is open</h2>
+          <ul class="plain">
+            <li>The whole dataset as JSON: <a href="/api/data"><code>/api/data</code></a>. Each record lists the CoinGecko address it was read from and when.</li>
+            <li>A card for any country, as a picture that stays current: <code>&lt;img src="https://<span class="host"></span>/api/card?c=ars" alt="Argentina: the saver's dollar"&gt;</code></li>
+            <li>The numbers are worked out in one file, <code>lib/dollar.js</code>, in the public repository.</li>
+          </ul>
+          <h3 style="margin-top: 22px; font-size: 1.125rem">What these numbers are, and are not</h3>
+          <ul class="plain" id="notes"></ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="end">
+      <div class="wrap">
+        <p id="attr">Price data provided by <a href="https://www.coingecko.com">CoinGecko</a>. Onchain data provided by <a href="https://www.geckoterminal.com">GeckoTerminal</a>.</p>
+        <p>Built for the Long Tail hackathon, Analytics, Data &amp; Media track. Made by Gecko.</p>
+      </div>
+    </footer>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const fmt = (n, d = 0) => (n === null || n === undefined ? "could not be read" : Number(n).toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d }));
+      const signed = (p) => (p >= 0 ? "+" : "−") + Math.abs(p).toFixed(1) + "%";
+      const el = (tag, attrs = {}, text) => {
+        const node = document.createElement(tag);
+        for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+        if (text !== undefined) node.textContent = text;
+        return node;
+      };
+      let DATA = null;
+      let YEARS = 1;
+
+      const win = (c) => c.windows.find((w) => w.years === YEARS) || null;
+      const period = () => (YEARS === 1 ? "a year ago" : YEARS + " years ago");
+
+      function headline() {
+        const rows = DATA.currencies.filter((c) => c.group === "local" && win(c)).sort((a, b) => win(b).change_pct - win(a).change_pct);
+        const h = $("headline");
+        h.textContent = "";
+        if (!rows.length) { h.textContent = "The numbers could not be read."; return; }
+        const top = rows[0], last = rows[rows.length - 1];
+        const span = YEARS === 1 ? "In a year" : "In " + YEARS + " years";
+        h.append(span + ", a dollar bought ");
+        h.append(el("span", { class: "up" }, Math.abs(win(top).change_pct).toFixed(0) + "% more " + top.unit + " in " + top.country));
+        if (win(last).change_pct < 0) {
+          h.append(" and ");
+          h.append(el("span", { class: "down" }, Math.abs(win(last).change_pct).toFixed(0) + "% less " + last.unit + " in " + last.country));
+        }
+        h.append(".");
+      }
+
+      function rank() {
+        const list = $("rank");
+        list.textContent = "";
+        const rows = DATA.currencies.filter(win).sort((a, b) => win(b).change_pct - win(a).change_pct);
+        const maxUp = Math.max(1, ...rows.map((c) => win(c).change_pct));
+        const maxDown = Math.max(1, ...rows.map((c) => -win(c).change_pct));
+        // The zero line sits a quarter of the way in: 75% of the width for gains, 25% for losses.
+        const scale = Math.max(maxUp / 75, maxDown / 25);
+        for (const c of rows) {
+          const w = win(c);
+          const li = el("li", { title: `${c.country}: 1,000 ${c.unit} on ${w.start_date} are worth ${fmt(w.thousand_today)} ${c.unit} on ${w.end_date}` });
+          const who = el("span", { class: "who" }, c.country);
+          who.append(el("small", {}, "1,000 → " + fmt(w.thousand_today) + " " + c.unit));
+          const track = el("span", { class: "track" });
+          const bar = el("span", { class: "bar " + (w.change_pct >= 0 ? "up" : "down") });
+          bar.style.width = Math.abs(w.change_pct) / scale + "%";
+          track.append(bar);
+          li.append(who, track, el("span", { class: "val" }, signed(w.change_pct)));
+          list.append(li);
+        }
+      }
+
+      function spark(c, w) {
+        const box = el("div", { class: "spark" });
+        const pts = c.chart.years === w.years ? c.chart.index_100 : [];
+        if (pts.length < 2) return box;
+        const W = 300, H = 90, vals = pts.map((p) => p[1]);
+        const lo = Math.min(...vals), hi = Math.max(...vals), spanV = hi - lo || 1;
+        const x = (i) => (i * W) / (pts.length - 1);
+        const y = (v) => H - 6 - ((v - lo) / spanV) * (H - 12);
+        const ns = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+        svg.setAttribute("preserveAspectRatio", "none");
+        svg.setAttribute("role", "img");
+        svg.setAttribute("aria-label", `Price of one digital dollar in ${c.unit}, ${w.start_date} to ${w.end_date}`);
+        const base = document.createElementNS(ns, "line");
+        base.setAttribute("x1", 0); base.setAttribute("x2", W); base.setAttribute("y1", y(100)); base.setAttribute("y2", y(100));
+        base.setAttribute("stroke", "var(--rule)"); base.setAttribute("stroke-dasharray", "3 4");
+        const line = document.createElementNS(ns, "polyline");
+        line.setAttribute("points", pts.map((p, i) => `${x(i).toFixed(1)},${y(p[1]).toFixed(1)}`).join(" "));
+        line.setAttribute("fill", "none");
+        line.setAttribute("stroke", w.change_pct >= 0 ? "var(--up)" : "var(--down)");
+        line.setAttribute("stroke-width", "2");
+        line.setAttribute("vector-effect", "non-scaling-stroke");
+        line.setAttribute("stroke-linejoin", "round");
+        const dot = document.createElementNS(ns, "line");
+        dot.setAttribute("y1", 0); dot.setAttribute("y2", H); dot.setAttribute("stroke", "var(--muted)"); dot.setAttribute("visibility", "hidden");
+        dot.setAttribute("vector-effect", "non-scaling-stroke");
+        svg.append(base, line, dot);
+        const tip = el("div", { class: "tip hidden" });
+        const move = (ev) => {
+          const r = svg.getBoundingClientRect();
+          const px = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
+          const i = Math.max(0, Math.min(pts.length - 1, Math.round((px / r.width) * (pts.length - 1))));
+          dot.setAttribute("x1", x(i)); dot.setAttribute("x2", x(i)); dot.setAttribute("visibility", "visible");
+          tip.textContent = `${pts[i][0]}: 1,000 → ${fmt(pts[i][1] * 10)}`;
+          tip.style.left = (x(i) / W) * 100 + "%";
+          tip.classList.remove("hidden");
+        };
+        const leave = () => { tip.classList.add("hidden"); dot.setAttribute("visibility", "hidden"); };
+        svg.addEventListener("pointermove", move);
+        svg.addEventListener("pointerleave", leave);
+        box.append(svg, tip);
+        return box;
+      }
+
+      function cards() {
+        const grid = $("cards");
+        grid.textContent = "";
+        for (const c of DATA.currencies) {
+          const w = win(c);
+          if (!w) continue;
+          const card = el("article", { class: "card" });
+          card.append(el("h3", {}, c.country));
+          const say = el("p", { class: "say" });
+          say.append(`1,000 ${c.unit} turned into digital dollars ${period()} are worth `);
+          say.append(el("b", { class: w.change_pct >= 0 ? "up" : "down" }, `${fmt(w.thousand_today)} ${c.unit}`));
+          say.append(` today (${signed(w.change_pct)}).`);
+          card.append(say, spark(c, w));
+          const facts = el("ul", { class: "facts" });
+          const fact = (label, value) => { const li = el("li"); li.append(el("span", {}, label), el("b", {}, value)); facts.append(li); };
+          fact("One digital dollar today", fmt(c.price_now, 2) + " " + c.unit);
+          fact("Deepest fall on the way", w.worst_drop_pct.toFixed(1) + "%");
+          fact("Lowest in the period", fmt(w.low, 2));
+          fact("Highest in the period", fmt(w.high, 2));
+          card.append(facts);
+          const foot = el("footer");
+          const copy = el("button", { type: "button" }, "Copy embed code");
+          copy.addEventListener("click", async () => {
+            const code = `<img src="${location.origin}/api/card?c=${c.code}&y=${YEARS}" alt="${c.country}: the saver's dollar" width="600">`;
+            try { await navigator.clipboard.writeText(code); copy.textContent = "Copied"; } catch { copy.textContent = "Select the code in the Data section"; }
+            setTimeout(() => (copy.textContent = "Copy embed code"), 1800);
+          });
+          foot.append(copy, el("a", { href: `/api/card?c=${c.code}&y=${YEARS}` }, "See the card"), el("a", { href: c._sources[0].url, rel: "noopener" }, "CoinGecko source"));
+          card.append(foot);
+          grid.append(card);
+        }
+      }
+
+      function pegBlock() {
+        const box = $("peg");
+        box.textContent = "";
+        const stat = (n, text) => { const d = el("div", { class: "stat" }); d.append(el("div", { class: "n" }, n), el("p", {}, text)); box.append(d); };
+        const p = DATA.peg, s = DATA.solana;
+        if (p) {
+          stat("$" + fmt(p.low, 4) + " to $" + fmt(p.high, 4), `The lowest and highest daily price of one USDC in the last ${p.days} days.`);
+          stat(String(p.days_more_than_half_cent_from_1), "Days in that period when it closed more than half a cent away from $1.");
+        } else stat("could not be read", "USDC's price history in US dollars.");
+        if (s) stat("$" + fmt(s.price_usd, 4), `What USDC trades at on Solana now, across its pools. $${fmt(s.volume_24h_usd)} changed hands in 24 hours.`);
+        else stat("could not be read", "USDC's price on Solana.");
+      }
+
+      function copyBlock() {
+        const cc = DATA.copycats, table = $("copies");
+        table.textContent = "";
+        if (!cc || !cc.symbols || !cc.symbols.length) {
+          table.parentElement.classList.add("hidden");
+          $("copymethod").textContent = "The copycat count is being built and is not in this version of the data yet.";
+          return;
+        }
+        const head = el("tr");
+        for (const [t, cls] of [["Name on the token", ""], ["The real one", ""], ["Other tokens with the name", "num"], ["With more than $1,000 in pools", "num"]]) head.append(el("th", cls ? { class: cls, scope: "col" } : { scope: "col" }, t));
+        table.append(head);
+        for (const s of cc.symbols) {
+          const tr = el("tr");
+          const mint = s.real && s.real.mint ? s.real.mint.slice(0, 4) + "…" + s.real.mint.slice(-4) : "could not be read";
+          tr.append(el("td", {}, s.symbol), el("td", {}, mint), el("td", { class: "num" }, s.copies_count === null ? "could not be read" : fmt(s.copies_count)), el("td", { class: "num" }, s.copies_with_liquidity_over_1000_usd === null ? "could not be read" : fmt(s.copies_with_liquidity_over_1000_usd)));
+          table.append(tr);
+        }
+        $("copymethod").textContent = cc.method || "";
+      }
+
+      function render() {
+        headline(); rank(); cards();
+        for (const b of $("period").children) b.setAttribute("aria-pressed", String(Number(b.dataset.y) === YEARS));
+      }
+
+      function start(data) {
+        DATA = data;
+        const seg = $("period");
+        for (const y of [1, 3, 5]) {
+          const has = data.currencies.some((c) => c.windows.some((w) => w.years === y));
+          const b = el("button", { type: "button", "data-y": y }, y === 1 ? "1 year" : y + " years");
+          if (!has) { b.disabled = true; b.title = "Needs a CoinGecko plan with longer history"; }
+          b.addEventListener("click", () => { YEARS = y; render(); });
+          seg.append(b);
+        }
+        const when = new Date(data.built_at);
+        $("asof").textContent = `Read from CoinGecko on ${when.toUTCString().replace("GMT", "UTC")}${data.served === "snapshot" ? " (saved copy)" : ""}. Past, not a promise.`;
+        $("notpriced").textContent = data.not_priced.length ? `Not shown: ${data.not_priced.map((c) => c.country).join(" and ")}. CoinGecko does not price digital dollars in their currencies yet, so this page does not guess.` : "";
+        const notes = $("notes");
+        for (const n of data.notes) notes.append(el("li", {}, n));
+        for (const h of document.querySelectorAll(".host")) h.textContent = location.host;
+        pegBlock(); copyBlock(); render();
+      }
+
+      (async () => {
+        for (const url of ["/api/data", "/data/latest.json"]) {
+          try {
+            const res = await fetch(url);
+            if (!res.ok) continue;
+            start(await res.json());
+            return;
+          } catch { /* try the next source */ }
+        }
+        $("headline").textContent = "The numbers could not be read.";
+      })();
+    </script>
+  </body>
+</html>
