@@ -8,7 +8,9 @@ read from and when. Where the dollar lost against local money, the page shows th
 
 Built for the Long Tail hackathon, **Analytics, Data & Media** track.
 
-- Live page: _added after the first deploy_
+- Live page: https://savers-dollar.vercel.app
+- Data: https://savers-dollar.vercel.app/api/data
+- A card: https://savers-dollar.vercel.app/api/card?c=ars
 - Demo video: _added after upload_
 
 ## What you see in 30 seconds
