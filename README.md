@@ -148,7 +148,8 @@ A key is optional: copy `.env.example` to `.env` and set `COINGECKO_PRO_API_KEY`
 | `api/` | One small file per address: `ask`, `country`, `dollar`, `lookalikes`, `card`, `data`, `mcp`. |
 | `data/latest.json` | The saved dataset the host serves when it has no key. |
 | `copycats/` | The look-alike count and its script. |
-| `index.html` | The page: no framework, no third-party script. |
+| `index.html` | The landing: what it does in four steps and how it works. No framework, no third-party script. |
+| `demo.html` | The demo at `/demo`: the ask box, the ranked chart, the country cards, the dollar check and the API reference. |
 | `brand/` | CoinGecko's and GeckoTerminal's official logos, unchanged. |
 
 ## Built during the hackathon

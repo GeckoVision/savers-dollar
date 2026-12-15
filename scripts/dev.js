@@ -22,7 +22,8 @@ http
       }
       return require(path.join(root, "api", api[1] + ".js"))(req, res);
     }
-    const file = path.normalize(path.join(root, url.pathname === "/" ? "index.html" : url.pathname));
+    const page = url.pathname === "/" ? "index.html" : url.pathname === "/demo" ? "demo.html" : url.pathname;
+    const file = path.normalize(path.join(root, page));
     if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) return res.status(404).end("Not found");
     res.setHeader("content-type", types[path.extname(file)] || "application/octet-stream");
     fs.createReadStream(file).pipe(res);
