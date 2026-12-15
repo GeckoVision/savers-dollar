@@ -6,3 +6,4 @@ node_modules
 _check.html
 copycats/__pycache__
 .env*
+!.env.example
